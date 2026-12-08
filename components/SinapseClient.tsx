@@ -963,6 +963,10 @@ export function SinapseClient() {
     });
   }
 
+  const [confirmarLimparAberto, setConfirmarLimparAberto] = useState(false);
+  const confirmarLimparRef = useRef<HTMLDivElement>(null);
+  useClickOutside(confirmarLimparRef, () => setConfirmarLimparAberto(false), confirmarLimparAberto);
+
   const cruzamentos = useMemo(() => encontrarCruzamentos(modelo), [modelo]);
   const resumo = useMemo(() => resumirCruzamentos(cruzamentos), [cruzamentos]);
   const consultando = Object.values(fontes).reduce(
@@ -1517,16 +1521,41 @@ export function SinapseClient() {
                 >
                   <span className="hidden sm:inline">Exportar</span>
                 </Button>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  aria-label="Limpar"
-                  title="Limpar o mapa"
-                  leftIcon={<Trash2 className="h-4 w-4" aria-hidden />}
-                  onClick={limpar}
-                >
-                  <span className="hidden sm:inline">Limpar</span>
-                </Button>
+                <div className="relative" ref={confirmarLimparRef}>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    aria-label="Limpar"
+                    title="Limpar o mapa"
+                    aria-expanded={confirmarLimparAberto}
+                    leftIcon={<Trash2 className="h-4 w-4" aria-hidden />}
+                    onClick={() => setConfirmarLimparAberto((v) => !v)}
+                  >
+                    <span className="hidden sm:inline">Limpar</span>
+                  </Button>
+                  {confirmarLimparAberto && (
+                    <div className="absolute right-0 top-full z-40 mt-2 w-64 rounded-[10px] border border-ink-200 bg-white p-4 shadow-popover dark:border-ink-700 dark:bg-ink-900">
+                      <p className="text-sm text-ink-700 dark:text-ink-200">
+                        Limpar tudo o que está no mapa? Essa ação não pode ser desfeita.
+                      </p>
+                      <div className="mt-3 flex justify-end gap-2">
+                        <Button size="sm" variant="secondary" onClick={() => setConfirmarLimparAberto(false)}>
+                          Cancelar
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          onClick={() => {
+                            limpar();
+                            setConfirmarLimparAberto(false);
+                          }}
+                        >
+                          Limpar mapa
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
                 <div className="relative" ref={filtrosRef}>
                   <Button
                     size="sm"
