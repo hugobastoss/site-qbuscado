@@ -14,6 +14,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_DO_SITE),
+  // Comprova ao Google Search Console que o site é nosso (propriedade https://qbuscado.vercel.app/).
+  // Não remover: sem ela a propriedade perde a verificação.
+  verification: { google: "Lf-V1DuHd42UpjZZOpvFkvTa9RD8E7OzurG3Qu2kpEE" },
   title: "QBuscado: Consulta inteligente de dados públicos",
   description:
     "Consulte licitações, empresas, sanções, emendas parlamentares, convênios e outros dados públicos num só lugar, direto das fontes oficiais: PNCP, Receita Federal, Portal da Transparência, TCU e outras.",
