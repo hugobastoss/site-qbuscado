@@ -5,7 +5,7 @@ const ANO_ATUAL = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink-200 bg-white dark:border-ink-700 dark:bg-ink-900">
+    <footer className="border-t-[3px] border-linha bg-white dark:bg-ink-900">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <p className="max-w-2xl text-xs leading-relaxed text-ink-500 dark:text-ink-400">
@@ -80,7 +80,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-6 border-t border-ink-100 pt-4 text-xs text-ink-400 dark:border-ink-800 dark:text-ink-500">
+        <div className="mt-6 border-t-2 border-linha pt-4 text-xs text-ink-500 dark:text-ink-400">
           <p>© {ANO_ATUAL} QBuscado.</p>
         </div>
       </div>

@@ -15,7 +15,7 @@ export function AbasEmpenhos() {
   const cnpj = useSearchParams().get("cnpj");
 
   return (
-    <nav aria-label="Esfera do governo" className="flex gap-1 rounded-lg bg-ink-100 p-1 dark:bg-ink-800 sm:w-fit">
+    <nav aria-label="Esfera do governo" className="flex gap-1 rounded-xl border-2 border-linha bg-white p-1 shadow-nb dark:bg-ink-900 sm:w-fit">
       {ABAS.map((a) => {
         const ativa = pathname === a.href;
         return (
@@ -24,10 +24,10 @@ export function AbasEmpenhos() {
             href={cnpj ? `${a.href}?cnpj=${encodeURIComponent(cnpj)}` : a.href}
             aria-current={ativa ? "page" : undefined}
             className={cn(
-              "flex-1 rounded-md px-3 py-1.5 text-center text-sm font-medium transition-colors sm:flex-none",
+              "flex-1 rounded-lg px-3 py-1.5 text-center text-sm font-semibold transition-colors sm:flex-none",
               ativa
-                ? "bg-white text-ink-900 shadow-sm dark:bg-ink-900 dark:text-ink-50"
-                : "text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-ink-50",
+                ? "bg-brand-cyan text-ink-950"
+                : "text-ink-600 hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-ink-800 dark:hover:text-ink-50",
             )}
           >
             {a.rotulo}

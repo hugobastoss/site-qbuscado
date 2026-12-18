@@ -174,7 +174,7 @@ export function ResultsTable({ itens, temFiltrosAtivos }: ResultsTableProps) {
               return (
                 <div
                   key={item.id}
-                  className="overflow-hidden rounded-xl border border-ink-200 bg-white shadow-card dark:border-ink-700 dark:bg-ink-900"
+                  className="overflow-hidden rounded-[14px] border-2 border-linha bg-white shadow-card dark:bg-ink-900"
                 >
                   <div
                     onClick={() => alternarExpandido(item.id)}

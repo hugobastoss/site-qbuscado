@@ -113,7 +113,7 @@ export function StatusServicos({ variante = "compacta" }: StatusServicosProps) {
         Serviços
       </button>
       {aberto && (
-        <div className="absolute right-0 z-40 mt-2 w-64 rounded-lg border border-ink-200 bg-white p-4 shadow-popover dark:border-ink-700 dark:bg-ink-900">
+        <div className="absolute right-0 z-40 mt-2 w-64 rounded-xl border-2 border-linha bg-white p-4 shadow-popover dark:bg-ink-900">
           <h3 className="text-sm font-semibold text-ink-900 dark:text-ink-50">Status dos serviços</h3>
           <div className="mt-2">
             {SERVICOS.map(({ chave, nome, descricao }) => (

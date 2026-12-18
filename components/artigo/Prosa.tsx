@@ -12,7 +12,7 @@ const TEXTO = "text-[15px] leading-7 text-ink-700 dark:text-ink-300";
 export function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <section className="mt-10 first:mt-0">
-      <h2 className="text-lg font-semibold tracking-tight text-ink-900 dark:text-ink-50">{titulo}</h2>
+      <h2 className="text-xl font-bold tracking-tight text-ink-900 dark:text-ink-50">{titulo}</h2>
       {children}
     </section>
   );
@@ -38,8 +38,8 @@ export function Item({ children }: { children: ReactNode }) {
 /** Caixa de destaque para um aviso ou um resumo. */
 export function Destaque({ titulo, children }: { titulo?: string; children: ReactNode }) {
   return (
-    <div className="mt-5 rounded-[10px] border border-primary-200 bg-primary-50 p-4 dark:border-primary-900 dark:bg-primary-900/30">
-      {titulo && <p className="text-sm font-semibold text-primary-900 dark:text-primary-100">{titulo}</p>}
+    <div className="mt-5 rounded-[14px] border-2 border-linha bg-primary-100 p-4 shadow-nb dark:bg-primary-900/50">
+      {titulo && <p className="text-sm font-bold text-ink-950 dark:text-primary-100">{titulo}</p>}
       <div className={`${titulo ? "mt-1" : ""} text-sm leading-6 text-primary-900/90 dark:text-primary-100/90`}>
         {children}
       </div>

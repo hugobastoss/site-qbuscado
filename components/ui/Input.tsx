@@ -48,15 +48,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           aria-describedby={describedBy}
           aria-invalid={!!error || undefined}
           className={cn(
-            "h-10 w-full rounded-lg border border-ink-200 bg-white px-3 text-sm text-ink-900 placeholder:text-ink-400",
-            "focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100",
+            "h-10 w-full rounded-xl border-2 bg-white shadow-nb px-3 text-sm text-ink-900 placeholder:text-ink-400",
+            "focus:outline-3 focus:outline-offset-2 focus:outline-accent-600",
             "disabled:bg-ink-50 disabled:text-ink-400",
-            "dark:border-ink-700 dark:bg-ink-900 dark:text-ink-50 dark:placeholder:text-ink-500",
-            "dark:focus:ring-primary-900 dark:disabled:bg-ink-800 dark:disabled:text-ink-600",
+            "dark:bg-ink-900 dark:text-ink-50 dark:placeholder:text-ink-500",
+            "dark:disabled:bg-ink-800 dark:disabled:text-ink-600",
             Boolean(leftIcon) && "pl-9",
             mostrarLimpar && "pr-9",
-            error &&
-              "border-danger-300 focus:border-danger-500 focus:ring-danger-100 dark:border-danger-600 dark:focus:ring-danger-900",
+            error
+              ? "border-danger-600 focus:outline-danger-600 dark:border-danger-400 dark:focus:outline-danger-400"
+              : "border-linha",
             className,
           )}
           {...props}

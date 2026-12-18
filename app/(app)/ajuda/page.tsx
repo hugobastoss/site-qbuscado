@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function AjudaPage() {
   return (
     <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="rounded-[10px] border border-ink-200 bg-white p-5 shadow-card dark:border-ink-700 dark:bg-ink-900 sm:p-6">
+      <div className="rounded-[14px] border-2 border-linha bg-white p-5 shadow-card dark:bg-ink-900 sm:p-6">
         <p className="text-sm text-ink-600 dark:text-ink-300">
           O que cada busca pede pra consultar, o que ela traz de volta e de onde vem a informação. Os
           resultados vêm direto das fontes oficiais no momento da consulta: nada fica salvo no servidor.
@@ -30,7 +30,7 @@ export default function AjudaPage() {
               return (
                 <div
                   key={href}
-                  className="rounded-[10px] border border-ink-200 bg-white p-4 shadow-card dark:border-ink-700 dark:bg-ink-900"
+                  className="rounded-[14px] border-2 border-linha bg-white p-4 shadow-card dark:bg-ink-900"
                 >
                   <Link
                     href={href}

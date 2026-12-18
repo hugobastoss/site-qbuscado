@@ -40,7 +40,7 @@ export function Pagination({ page, pageSize, total, totalPages, onChangePage, on
   const paginas = construirPaginas(page, totalPages);
 
   return (
-    <div className="sticky bottom-0 z-10 flex flex-col gap-3 rounded-b-2xl border border-ink-200 bg-white px-4 py-4 shadow-[0_-4px_12px_-4px_rgba(0,0,0,0.12)] dark:border-ink-700 dark:bg-ink-900 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div className="sticky bottom-0 z-10 flex flex-col gap-3 rounded-[14px] border-2 border-linha bg-white px-4 py-4 shadow-card dark:bg-ink-900 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <p className="text-sm text-ink-500 dark:text-ink-400">
         Exibindo <span className="font-medium text-ink-700 dark:text-ink-200">{formatarQuantidade(inicio)}</span>–
         <span className="font-medium text-ink-700 dark:text-ink-200">{formatarQuantidade(fim)}</span> de{" "}
@@ -68,7 +68,7 @@ export function Pagination({ page, pageSize, total, totalPages, onChangePage, on
               onClick={() => onChangePage(Math.max(1, page - 1))}
               disabled={page === 1}
               aria-label="Página anterior"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50 disabled:opacity-40 dark:border-ink-700 dark:text-ink-400 dark:hover:bg-ink-800"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-linha text-ink-700 hover:bg-ink-50 disabled:opacity-40 dark:text-ink-200 dark:hover:bg-ink-800"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </button>
@@ -87,7 +87,7 @@ export function Pagination({ page, pageSize, total, totalPages, onChangePage, on
                   className={cn(
                     "inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-sm font-medium",
                     p === page
-                      ? "bg-primary-600 text-white"
+                      ? "border-2 border-linha bg-primary-500 text-ink-950"
                       : "text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800",
                   )}
                 >
@@ -101,7 +101,7 @@ export function Pagination({ page, pageSize, total, totalPages, onChangePage, on
               onClick={() => onChangePage(Math.min(totalPages, page + 1))}
               disabled={page === totalPages}
               aria-label="Próxima página"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50 disabled:opacity-40 dark:border-ink-700 dark:text-ink-400 dark:hover:bg-ink-800"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-linha text-ink-700 hover:bg-ink-50 disabled:opacity-40 dark:text-ink-200 dark:hover:bg-ink-800"
             >
               <ChevronRight className="h-4 w-4" aria-hidden />
             </button>

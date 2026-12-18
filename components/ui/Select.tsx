@@ -33,10 +33,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           ref={ref}
           id={selectId}
           className={cn(
-            "h-10 w-full appearance-none rounded-lg border border-ink-200 bg-white pl-3 pr-9 text-sm text-ink-900",
-            "focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100",
+            "h-10 w-full appearance-none rounded-xl border-2 border-linha bg-white shadow-nb pl-3 pr-9 text-sm text-ink-900",
+            "focus:outline-3 focus:outline-offset-2 focus:outline-accent-600",
             "disabled:bg-ink-50 disabled:text-ink-400",
-            "dark:border-ink-700 dark:bg-ink-900 dark:text-ink-50 dark:focus:ring-primary-900",
+            "dark:bg-ink-900 dark:text-ink-50",
             "dark:disabled:bg-ink-800 dark:disabled:text-ink-600",
             className,
           )}

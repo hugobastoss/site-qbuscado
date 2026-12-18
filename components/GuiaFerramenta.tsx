@@ -21,8 +21,8 @@ export function GuiaFerramenta({ caminho }: { caminho: string }) {
 
   return (
     <section aria-labelledby={idTitulo} className="px-4 pb-6 sm:px-6 lg:px-8 lg:pb-8">
-      <div className="rounded-[10px] border border-ink-200 bg-white p-5 shadow-card dark:border-ink-700 dark:bg-ink-900 sm:p-6">
-        <h2 id={idTitulo} className="text-base font-semibold tracking-tight text-ink-900 dark:text-ink-50">
+      <div className="rounded-[14px] border-2 border-linha bg-white p-5 shadow-card dark:bg-ink-900 sm:p-6">
+        <h2 id={idTitulo} className="text-base font-bold tracking-tight text-ink-900 dark:text-ink-50">
           {guia.titulo}
         </h2>
         <div className={`mt-3 max-w-3xl space-y-3 ${CLASSE_TEXTO}`}>

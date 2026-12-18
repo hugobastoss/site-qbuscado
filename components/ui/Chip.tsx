@@ -16,10 +16,10 @@ export function Chip({ ativo, onClick, onLimpar, children }: ChipProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border text-sm font-medium transition-colors",
+        "inline-flex items-center rounded-full border-2 border-linha text-sm font-medium transition",
         ativo
-          ? "border-primary-600 bg-primary-600 text-white"
-          : "border-ink-200 bg-white text-ink-700 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800",
+          ? "bg-brand-cyan text-ink-950 shadow-nb"
+          : "bg-white text-ink-800 hover:bg-ink-50 dark:bg-ink-900 dark:text-ink-100 dark:hover:bg-ink-800",
       )}
     >
       <button
@@ -27,7 +27,7 @@ export function Chip({ ativo, onClick, onLimpar, children }: ChipProps) {
         onClick={onClick}
         aria-pressed={ativo}
         className={cn(
-          "rounded-full py-1.5 pl-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+          "rounded-full py-1 pl-3",
           ativo && onLimpar ? "pr-1.5" : "pr-3",
         )}
       >
@@ -38,7 +38,7 @@ export function Chip({ ativo, onClick, onLimpar, children }: ChipProps) {
           type="button"
           onClick={onLimpar}
           aria-label="Remover filtro"
-          className="mr-1.5 flex h-4 w-4 items-center justify-center rounded-full hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="mr-1.5 flex h-4 w-4 items-center justify-center rounded-full hover:bg-ink-950/15"
         >
           <X className="h-3 w-3" aria-hidden />
         </button>

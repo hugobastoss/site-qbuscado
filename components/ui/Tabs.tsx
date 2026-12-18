@@ -24,7 +24,7 @@ export function Tabs({ items, defaultValue, className }: TabsProps) {
 
   return (
     <div className={cn("flex flex-col", className)}>
-      <div role="tablist" className="flex shrink-0 gap-1 border-b border-ink-200 dark:border-ink-700">
+      <div role="tablist" className="flex shrink-0 gap-1 border-b-2 border-linha">
         {items.map((item) => {
           const selecionada = item.value === ativa;
           return (
@@ -37,9 +37,9 @@ export function Tabs({ items, defaultValue, className }: TabsProps) {
               aria-controls={`${id}-panel-${item.value}`}
               onClick={() => setAtiva(item.value)}
               className={cn(
-                "-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors",
+                "-mb-0.5 border-b-4 px-3 py-2 text-sm font-semibold transition-colors",
                 selecionada
-                  ? "border-primary-600 text-primary-700 dark:border-primary-400 dark:text-primary-300"
+                  ? "border-primary-500 text-ink-950 dark:text-ink-50"
                   : "border-transparent text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-50",
               )}
             >

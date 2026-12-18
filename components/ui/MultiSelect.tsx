@@ -83,10 +83,10 @@ export function MultiSelect({
           aria-labelledby={`${botaoId} ${botaoId}-valor`}
           onClick={() => setAberto((v) => !v)}
           className={cn(
-            "flex h-10 w-full items-center justify-between rounded-lg border border-ink-200 bg-white px-3 text-sm text-ink-900",
-            "focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100",
-            "dark:border-ink-700 dark:bg-ink-900 dark:text-ink-50 dark:focus:ring-primary-900",
-            aberto && "border-primary-500 ring-2 ring-primary-100 dark:ring-primary-900",
+            "flex h-10 w-full items-center justify-between rounded-xl border-2 border-linha bg-white shadow-nb px-3 text-sm text-ink-900",
+            "focus:outline-3 focus:outline-offset-2 focus:outline-accent-600",
+            "dark:bg-ink-900 dark:text-ink-50",
+            aberto && "outline-3 outline-offset-2 outline-accent-600",
           )}
         >
           <span
@@ -104,7 +104,7 @@ export function MultiSelect({
             role="listbox"
             aria-multiselectable="true"
             aria-labelledby={botaoId}
-            className="absolute z-30 mt-1 max-h-72 w-full min-w-[16rem] overflow-auto rounded-lg border border-ink-200 bg-white py-1 shadow-popover dark:border-ink-700 dark:bg-ink-900"
+            className="absolute z-30 mt-1 max-h-72 w-full min-w-[16rem] overflow-auto rounded-xl border-2 border-linha bg-white py-1 shadow-popover dark:bg-ink-900"
           >
             <label className="flex cursor-pointer items-center gap-2 border-b border-ink-100 px-3 py-2 text-sm font-medium text-ink-700 hover:bg-ink-50 dark:border-ink-800 dark:text-ink-200 dark:hover:bg-ink-800">
               <input

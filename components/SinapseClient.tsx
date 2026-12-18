@@ -1446,7 +1446,7 @@ export function SinapseClient() {
             "min-w-0 bg-white dark:bg-ink-900",
             telaCheia
               ? "fixed inset-0 z-50"
-              : "relative self-start rounded-[10px] border border-ink-200 shadow-card dark:border-ink-700",
+              : "relative self-start rounded-[14px] border-2 border-linha shadow-card",
           )}
         >
           {/* Só o canvas recorta nos cantos arredondados: o resto (popovers, painéis) não pode ficar preso a isso. */}
@@ -1534,7 +1534,7 @@ export function SinapseClient() {
                     <span className="hidden sm:inline">Limpar</span>
                   </Button>
                   {confirmarLimparAberto && (
-                    <div className="absolute right-0 top-full z-40 mt-2 w-64 rounded-[10px] border border-ink-200 bg-white p-4 shadow-popover dark:border-ink-700 dark:bg-ink-900">
+                    <div className="absolute right-0 top-full z-40 mt-2 w-64 rounded-[14px] border-2 border-linha bg-white p-4 shadow-popover dark:bg-ink-900">
                       <p className="text-sm text-ink-700 dark:text-ink-200">
                         Limpar tudo o que está no mapa? Essa ação não pode ser desfeita.
                       </p>
@@ -1570,7 +1570,7 @@ export function SinapseClient() {
                     {ocultos.size > 0 && <Badge tone="accent" className="ml-1">{ocultos.size}</Badge>}
                   </Button>
                   {filtrosAberto && (
-                    <div className="absolute right-0 top-full z-40 mt-2 max-h-[28rem] w-72 overflow-y-auto rounded-[10px] border border-ink-200 bg-white p-4 shadow-popover dark:border-ink-700 dark:bg-ink-900">
+                    <div className="absolute right-0 top-full z-40 mt-2 max-h-[28rem] w-72 overflow-y-auto rounded-[14px] border-2 border-linha bg-white p-4 shadow-popover dark:bg-ink-900">
                       <p className="text-sm font-semibold text-ink-900 dark:text-ink-50">Mostrar no mapa</p>
                       <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
                         Desmarque uma categoria pra ocultar as ligações dela; o ponto some junto se ficar sem nenhuma
@@ -1631,7 +1631,7 @@ export function SinapseClient() {
               {formAberto && (
                 <form
                   onSubmit={adicionar}
-                  className="absolute right-0 top-full z-40 mt-2 w-80 rounded-[10px] border border-ink-200 bg-white p-4 shadow-popover dark:border-ink-700 dark:bg-ink-900 sm:w-96"
+                  className="absolute right-0 top-full z-40 mt-2 w-80 rounded-[14px] border-2 border-linha bg-white p-4 shadow-popover dark:bg-ink-900 sm:w-96"
                 >
                   <Select
                     label="Adicionar"
@@ -1689,7 +1689,7 @@ export function SinapseClient() {
           {totalNos > 0 && (
             <div
               className={cn(
-                "absolute z-10 flex flex-col overflow-hidden rounded-lg border border-ink-200 bg-white shadow-card dark:border-ink-700 dark:bg-ink-900",
+                "absolute z-10 flex flex-col overflow-hidden rounded-xl border-2 border-linha bg-white shadow-card dark:bg-ink-900",
                 telaCheia && painelAberto ? "right-3 sm:right-[23.25rem]" : "right-3",
                 telaCheia ? "top-24" : "bottom-3",
               )}
@@ -1729,7 +1729,7 @@ export function SinapseClient() {
           )}
 
           {telaCheia && painelAberto && (
-            <aside className="scrollbar-fina absolute bottom-3 right-3 top-24 z-20 flex w-[calc(100%-1.5rem)] flex-col gap-5 overflow-y-auto rounded-xl border border-ink-200 bg-white/95 p-5 shadow-popover backdrop-blur dark:border-ink-700 dark:bg-ink-900/95 sm:w-[22rem]">
+            <aside className="scrollbar-fina absolute bottom-3 right-3 top-24 z-20 flex w-[calc(100%-1.5rem)] flex-col gap-5 overflow-y-auto rounded-[14px] border-2 border-linha bg-white/95 p-5 shadow-popover backdrop-blur dark:bg-ink-900/95 sm:w-[22rem]">
               {conteudoPainel}
             </aside>
           )}
@@ -1762,7 +1762,7 @@ export function SinapseClient() {
         </div>
 
         {painelAberto && !telaCheia && (
-          <aside className="relative flex min-w-0 flex-col gap-5 rounded-[10px] border border-ink-200 bg-white p-5 shadow-card scrollbar-fina dark:border-ink-700 dark:bg-ink-900 lg:max-h-[600px] lg:overflow-y-auto">
+          <aside className="relative flex min-w-0 flex-col gap-5 rounded-[14px] border-2 border-linha bg-white p-5 shadow-card scrollbar-fina dark:bg-ink-900 lg:max-h-[600px] lg:overflow-y-auto">
             {conteudoPainel}
           </aside>
         )}

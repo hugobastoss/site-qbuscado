@@ -26,11 +26,11 @@ function ItemGuias({ pathname, recolhido, onNavegar }: { pathname: string; recol
       aria-current={pathname === "/guias" ? "page" : undefined}
       title={recolhido ? "Guias" : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+        "flex items-center gap-3 rounded-xl border-2 px-3 py-1.5 text-sm font-medium transition-colors",
         "menu-recolhido:justify-center menu-recolhido:px-0",
         ativo
-          ? "bg-primary-50 text-primary-700 dark:bg-primary-900 dark:text-primary-300"
-          : "text-ink-600 hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-ink-800 dark:hover:text-ink-50",
+          ? "border-linha bg-brand-cyan font-semibold text-ink-950 shadow-nb"
+          : "border-transparent text-ink-700 hover:bg-ink-100 hover:text-ink-950 dark:text-ink-200 dark:hover:bg-ink-800 dark:hover:text-ink-50",
       )}
     >
       <BookOpen className="h-4 w-4 shrink-0" aria-hidden />
@@ -49,14 +49,14 @@ export function MenuFerramentas({ recolhido = false, onNavegar }: MenuFerramenta
       <nav aria-label="Navegação principal" className="flex flex-col gap-5 menu-recolhido:gap-3">
         {GRUPOS.map((grupo, i) => (
           <div key={grupo.titulo}>
-            {i > 0 && <div className="mx-2 mb-3 hidden border-t border-ink-200 dark:border-ink-700 menu-recolhido:block" aria-hidden />}
+            {i > 0 && <div className="mx-2 mb-3 hidden border-t-2 border-linha menu-recolhido:block" aria-hidden />}
             <p
               id={`${id}-grupo-${i}`}
               className="mb-1.5 px-3 text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400 menu-recolhido:sr-only"
             >
               {grupo.titulo}
             </p>
-            <ul aria-labelledby={`${id}-grupo-${i}`} className="space-y-0.5">
+            <ul aria-labelledby={`${id}-grupo-${i}`} className="space-y-1">
               {grupo.itens.map(({ href, label, icone: Icone, ativoEm, beta }) => {
                 const ativo = ativoEm ? ativoEm.includes(pathname) : pathname === href;
                 return (
@@ -67,11 +67,11 @@ export function MenuFerramentas({ recolhido = false, onNavegar }: MenuFerramenta
                       aria-current={ativo ? "page" : undefined}
                       title={recolhido ? label : undefined}
                       className={cn(
-                        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                        "flex items-center gap-3 rounded-xl border-2 px-3 py-1.5 text-sm font-medium transition-colors",
                         "menu-recolhido:justify-center menu-recolhido:px-0",
                         ativo
-                          ? "bg-primary-50 text-primary-700 dark:bg-primary-900 dark:text-primary-300"
-                          : "text-ink-600 hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-ink-800 dark:hover:text-ink-50",
+                          ? "border-linha bg-brand-cyan font-semibold text-ink-950 shadow-nb"
+                          : "border-transparent text-ink-700 hover:bg-ink-100 hover:text-ink-950 dark:text-ink-200 dark:hover:bg-ink-800 dark:hover:text-ink-50",
                       )}
                     >
                       <Icone className="h-4 w-4 shrink-0" aria-hidden />
@@ -89,14 +89,14 @@ export function MenuFerramentas({ recolhido = false, onNavegar }: MenuFerramenta
           </div>
         ))}
         <div>
-          <div className="mx-2 mb-3 hidden border-t border-ink-200 dark:border-ink-700 menu-recolhido:block" aria-hidden />
+          <div className="mx-2 mb-3 hidden border-t-2 border-linha menu-recolhido:block" aria-hidden />
           <p
             id={`${id}-conteudo`}
             className="mb-1.5 px-3 text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400 menu-recolhido:sr-only"
           >
             Conteúdo
           </p>
-          <ul aria-labelledby={`${id}-conteudo`} className="space-y-0.5">
+          <ul aria-labelledby={`${id}-conteudo`} className="space-y-1">
             <li>
               <ItemGuias pathname={pathname} recolhido={recolhido} onNavegar={onNavegar} />
             </li>

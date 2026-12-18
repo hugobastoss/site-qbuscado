@@ -111,21 +111,39 @@
   --color-ink-900: #0f172a;
   --color-ink-950: #080d2a; /* o navy do fundo do ícone: fundo do modo escuro */
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Serifa itálica só para palavras de destaque nos títulos: <em className="font-serif italic font-normal"> */
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
 
-  /* Sombras suaves — evitar contraste forte, comum a SaaS profissionais */
-  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
-  --shadow-card-hover: 0 2px 6px 0 rgb(15 23 42 / 0.06), 0 4px 12px -2px rgb(15 23 42 / 0.08);
-  --shadow-popover: 0 8px 24px -4px rgb(15 23 42 / 0.12), 0 2px 8px -2px rgb(15 23 42 / 0.06);
-  --shadow-drawer: -8px 0 32px -8px rgb(15 23 42 / 0.18);
-  --shadow-drawer-esquerda: 8px 0 32px -8px rgb(15 23 42 / 0.18);
+/*
+ * Estilo neo-brutalista: contorno escuro e grosso, sombra dura deslocada (sem
+ * desfoque) e cantos de 14 px. Contorno e sombra são variáveis porque mudam no
+ * modo escuro (contorno claro e sombra azul), e "inline" faz o utilitário usar a
+ * variável direto, então border-linha e shadow-card trocam sozinhos com o tema.
+ * Escala de sombra: nb (botões, campos, chips), card (cartões), card-hover
+ * (cartão clicável sob o mouse), popover (menus suspensos).
+ */
+@theme inline {
+  --color-linha: var(--linha);
+  --color-sombra: var(--sombra);
+
+  --shadow-nb: 3px 3px 0 0 var(--sombra);
+  --shadow-nb-press: 1px 1px 0 0 var(--sombra);
+  --shadow-card: 5px 5px 0 0 var(--sombra);
+  --shadow-card-hover: 8px 8px 0 0 var(--sombra);
+  --shadow-popover: 5px 5px 0 0 var(--sombra);
+  --shadow-drawer: -6px 0 0 0 var(--sombra);
+  --shadow-drawer-esquerda: 6px 0 0 0 var(--sombra);
 }
 
 :root {
   --background: var(--color-ink-50);
   --surface: #ffffff;
   --foreground: var(--color-ink-900);
+  --linha: var(--color-ink-900);
+  --sombra: var(--color-ink-900);
   color-scheme: light;
 }
 
@@ -133,6 +151,8 @@
   --background: var(--color-ink-950);
   --surface: var(--color-ink-900);
   --foreground: var(--color-ink-50);
+  --linha: var(--color-ink-50);
+  --sombra: var(--color-primary-500);
   color-scheme: dark;
 }
 
@@ -142,6 +162,17 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Títulos mais fechados e compactos, como pede a fonte geométrica. Em @layer
+   base para que as classes do Tailwind ainda possam sobrescrever. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}
+
 /* Melhor legibilidade em campos numéricos (valores, datas) */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
@@ -149,9 +180,8 @@ body {
 
 /* Foco visível e consistente em toda a aplicação (acessibilidade de teclado) */
 :focus-visible {
-  outline: 2px solid var(--color-primary-500);
+  outline: 3px solid var(--color-accent-600);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /* Scrollbar discreta para áreas de rolagem horizontal (tabela em tablet) */

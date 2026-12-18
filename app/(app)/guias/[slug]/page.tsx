@@ -78,9 +78,9 @@ export default async function ArtigoPage(props: PageProps<"/guias/[slug]">) {
           </ol>
         </nav>
 
-        <div className="mt-4 rounded-[10px] border border-ink-200 bg-white p-6 shadow-card dark:border-ink-700 dark:bg-ink-900 sm:p-8">
+        <div className="mt-4 rounded-[14px] border-2 border-linha bg-white p-6 shadow-card dark:bg-ink-900 sm:p-8">
           <header>
-            <h1 className="text-2xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">{artigo.titulo}</h1>
+            <h1 className="text-3xl font-bold leading-tight tracking-tight text-ink-900 dark:text-ink-50 sm:text-4xl">{artigo.titulo}</h1>
             <p className="mt-3 text-base leading-7 text-ink-600 dark:text-ink-300">{artigo.descricao}</p>
             <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">
               Publicado em {formatarDataArtigo(artigo.publicadoEm)}
@@ -100,7 +100,7 @@ export default async function ArtigoPage(props: PageProps<"/guias/[slug]">) {
 
         {artigo.ferramentas.length > 0 && (
           <section aria-labelledby="ferramentas-do-guia" className="mt-8">
-            <h2 id="ferramentas-do-guia" className="text-sm font-semibold text-ink-900 dark:text-ink-50">
+            <h2 id="ferramentas-do-guia" className="text-sm font-bold text-ink-900 dark:text-ink-50">
               Consultas usadas neste guia
             </h2>
             <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -111,7 +111,7 @@ export default async function ArtigoPage(props: PageProps<"/guias/[slug]">) {
                   <li key={caminho}>
                     <Link
                       href={caminho}
-                      className="flex h-full flex-col rounded-[10px] border border-ink-200 bg-white p-4 shadow-card transition-colors hover:border-primary-300 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:hover:border-primary-700 dark:hover:bg-ink-800"
+                      className="flex h-full flex-col rounded-[14px] border-2 border-linha bg-white p-4 shadow-card transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
                     >
                       <span className="text-sm font-medium text-ink-900 dark:text-ink-50">{cabecalho.titulo}</span>
                       <span className="mt-1 text-xs text-ink-500 dark:text-ink-400">{cabecalho.descricao}</span>
@@ -124,10 +124,10 @@ export default async function ArtigoPage(props: PageProps<"/guias/[slug]">) {
         )}
 
         <section aria-labelledby="outros-guias" className="mt-8">
-          <h2 id="outros-guias" className="text-sm font-semibold text-ink-900 dark:text-ink-50">
+          <h2 id="outros-guias" className="text-sm font-bold text-ink-900 dark:text-ink-50">
             Outros guias
           </h2>
-          <ul className="mt-3 divide-y divide-ink-100 rounded-[10px] border border-ink-200 bg-white shadow-card dark:divide-ink-800 dark:border-ink-700 dark:bg-ink-900">
+          <ul className="mt-3 divide-y divide-ink-100 rounded-[14px] border-2 border-linha bg-white shadow-card dark:divide-ink-800 dark:bg-ink-900">
             {outros.map((a) => (
               <li key={a.slug}>
                 <Link

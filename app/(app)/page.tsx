@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { BookOpen } from "lucide-react";
@@ -14,36 +13,34 @@ export const metadata: Metadata = {
 
 export default function InicioPage() {
   return (
-    <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="flex items-center gap-4 rounded-[10px] border border-primary-200 bg-primary-50 p-5 shadow-card dark:border-primary-900 dark:bg-primary-900/30 sm:p-6">
-        <Image
-          src="/icone_logo.png"
-          alt=""
-          width={48}
-          height={48}
-          className="h-10 w-10 shrink-0 rounded-xl sm:h-12 sm:w-12"
-        />
-        <div>
-          <p className="text-sm text-primary-700 dark:text-primary-300">Consulta inteligente de dados públicos.</p>
-          <p className="mt-1 text-sm font-semibold text-primary-900 dark:text-primary-100">
-            Menos busca. Mais informação.
-          </p>
-        </div>
-      </div>
+    <div className="flex flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      {/* Abertura em faixa ciano: o fundo é sempre claro, então o contorno interno
+          e o texto ficam escuros também no modo escuro. */}
+      <section className="rounded-[14px] border-[3px] border-linha bg-brand-cyan p-6 text-ink-950 shadow-card sm:p-8">
+        <span className="inline-block rounded-[10px] border-2 border-ink-950 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wide shadow-[3px_3px_0_0_var(--color-ink-950)]">
+          Dados públicos, direto das fontes oficiais
+        </span>
+        <h1 className="mt-5 text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl">
+          Menos busca. Mais <em className="font-serif text-[1.1em] font-normal italic">informação</em>.
+        </h1>
+        <p className="mt-4 max-w-2xl text-base font-medium sm:text-lg">
+          Licitações, empresas, sanções, emendas parlamentares, convênios e outros dados públicos num só lugar.
+        </p>
+      </section>
 
       {GRUPOS.map((grupo) => (
         <div key={grupo.titulo}>
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+          <p className="mb-3 text-sm font-bold uppercase tracking-wide text-ink-900 dark:text-ink-50">
             {grupo.titulo}
           </p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {grupo.itens.map(({ href, label, icone: Icone, beta }) => (
               <Link
                 key={href}
                 href={href}
-                className="flex items-center gap-3 rounded-[10px] border border-ink-200 bg-white p-4 shadow-card transition-colors hover:border-primary-300 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:hover:border-primary-700 dark:hover:bg-ink-800"
+                className="flex items-center gap-3 rounded-[14px] border-2 border-linha bg-white p-4 shadow-card transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-ink-50 text-primary-600 dark:border-ink-700 dark:bg-ink-800 dark:text-primary-400">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-linha bg-brand-cyan text-ink-950">
                   <Icone className="h-4 w-4" aria-hidden />
                 </span>
                 <span className="flex items-center gap-2 text-sm font-medium text-ink-800 dark:text-ink-100">
@@ -57,20 +54,20 @@ export default function InicioPage() {
       ))}
 
       <div>
-        <div className="mb-2 flex items-baseline justify-between gap-3">
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">Guias</p>
-          <Link href="/guias" className="text-xs font-medium text-primary-600 hover:underline dark:text-primary-400">
+        <div className="mb-3 flex items-baseline justify-between gap-3">
+          <p className="text-sm font-bold uppercase tracking-wide text-ink-900 dark:text-ink-50">Guias</p>
+          <Link href="/guias" className="text-sm font-semibold text-primary-600 underline decoration-2 underline-offset-4 dark:text-primary-400">
             Ver todos
           </Link>
         </div>
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ARTIGOS.slice(0, 6).map((artigo) => (
             <li key={artigo.slug}>
               <Link
                 href={`/guias/${artigo.slug}`}
-                className="flex h-full items-start gap-3 rounded-[10px] border border-ink-200 bg-white p-4 shadow-card transition-colors hover:border-primary-300 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:hover:border-primary-700 dark:hover:bg-ink-800"
+                className="flex h-full items-start gap-3 rounded-[14px] border-2 border-linha bg-white p-4 shadow-card transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-ink-50 text-primary-600 dark:border-ink-700 dark:bg-ink-800 dark:text-primary-400">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-linha bg-brand-cyan text-ink-950">
                   <BookOpen className="h-4 w-4" aria-hidden />
                 </span>
                 <span className="text-sm font-medium text-ink-800 dark:text-ink-100">{artigo.titulo}</span>

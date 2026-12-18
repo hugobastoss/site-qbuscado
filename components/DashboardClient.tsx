@@ -334,7 +334,7 @@ export function DashboardClient() {
             // pra "grudar" no topo. Cantos possivelmente pontudos em algum
             // filho ficam sob responsabilidade do próprio filho (ver
             // LoadingState, o único caso real aqui).
-            "border border-ink-200 bg-white shadow-card dark:border-ink-700 dark:bg-ink-900",
+            "border-2 border-linha bg-white shadow-card dark:bg-ink-900",
             mostrandoPaginacao ? "rounded-t-[10px] border-b-0" : "rounded-[10px]",
           )}
         >

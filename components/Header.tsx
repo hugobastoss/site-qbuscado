@@ -46,7 +46,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur dark:border-ink-700 dark:bg-ink-900/95">
+      <header className="sticky top-0 z-40 border-b-[3px] border-linha bg-white/95 backdrop-blur dark:bg-ink-900/95">
         {/* 96 px (h-24). Quem gruda embaixo dela conta com essa altura: o menu lateral
             (Sidebar), a barra de filtros (FiltrosAtivosBar) e o cabeçalho da tabela (ResultsTable). */}
         <div className="flex h-24 items-center justify-between gap-3 px-4 sm:px-6">
@@ -98,7 +98,7 @@ export function Header() {
           deitado), ele tomaria a altura toda e o menu sumiria. */}
       <Drawer aberto={gavetaAberta} onFechar={fecharGaveta} titulo="Menu" lado="esquerda">
         <MenuFerramentas onNavegar={fecharGaveta} />
-        <div className="mt-6 border-t border-ink-200 pt-4 dark:border-ink-700">
+        <div className="mt-6 border-t-2 border-linha pt-4">
           <ThemeToggle variante="linha" />
         </div>
       </Drawer>

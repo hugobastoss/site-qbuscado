@@ -50,11 +50,11 @@ export function SearchPanel({
   return (
     <form
       onSubmit={aoSubmeter}
-      className="rounded-[10px] border border-ink-200 bg-white p-5 shadow-card dark:border-ink-700 dark:bg-ink-900 sm:p-6"
+      className="rounded-[14px] border-2 border-linha bg-white p-5 shadow-card dark:bg-ink-900 sm:p-6"
       aria-label="Pesquisa rápida de licitações"
     >
       <div className="border-b border-ink-200 pb-4 dark:border-ink-700">
-        <h1 className="text-base font-semibold text-ink-900 dark:text-ink-50">Pesquisar licitações</h1>
+        <h1 className="text-base font-bold text-ink-900 dark:text-ink-50">Pesquisar licitações</h1>
         <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
           Consulte oportunidades diretamente no PNCP utilizando filtros personalizados.
         </p>

@@ -17,16 +17,18 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   fullWidth?: boolean;
 }
 
+/** Afunda o botão em cima da sombra dura ao passar o mouse e ao clicar (só quando habilitado). */
+const PRESSIONAR =
+  "shadow-nb enabled:hover:translate-x-0.5 enabled:hover:translate-y-0.5 enabled:hover:shadow-nb-press enabled:active:translate-x-[3px] enabled:active:translate-y-[3px] enabled:active:shadow-none disabled:shadow-none";
+
+// Cada variante define a própria cor de borda: o cn só junta as classes, sem resolver conflitos.
 const VARIANT_CLASSES: Record<Variant, string> = {
-  // O degradê da parte de baixo do ícone (azul → índigo); desabilitado, volta a cor lisa.
-  primary:
-    "bg-primary-600 bg-linear-to-r from-primary-600 to-brand-indigo text-white hover:from-primary-700 hover:to-brand-indigo-deep active:from-primary-800 active:to-brand-indigo-deep disabled:bg-none disabled:bg-ink-200 disabled:text-ink-400 dark:disabled:bg-ink-800 dark:disabled:text-ink-600",
-  secondary:
-    "bg-white text-ink-700 border border-ink-200 hover:bg-ink-50 active:bg-ink-100 disabled:text-ink-300 disabled:bg-ink-50 dark:bg-ink-900 dark:text-ink-200 dark:border-ink-700 dark:hover:bg-ink-800 dark:active:bg-ink-700 dark:disabled:text-ink-600 dark:disabled:bg-ink-900",
+  // Azul do ícone com texto escuro: o branco sobre esse azul não tem contraste suficiente.
+  primary: `border-linha bg-primary-500 text-ink-950 ${PRESSIONAR} disabled:bg-ink-200 disabled:text-ink-500 dark:disabled:bg-ink-800 dark:disabled:text-ink-500`,
+  secondary: `border-linha bg-white text-ink-900 ${PRESSIONAR} enabled:hover:bg-ink-50 disabled:text-ink-400 disabled:bg-ink-50 dark:bg-ink-900 dark:text-ink-50 dark:enabled:hover:bg-ink-800 dark:disabled:text-ink-600 dark:disabled:bg-ink-900`,
   ghost:
-    "bg-transparent text-ink-600 hover:bg-ink-100 active:bg-ink-200 disabled:text-ink-300 dark:text-ink-300 dark:hover:bg-ink-800 dark:active:bg-ink-700 dark:disabled:text-ink-600",
-  danger:
-    "bg-danger-600 text-white hover:bg-danger-700 active:bg-danger-700 disabled:bg-ink-200 disabled:text-ink-400 dark:disabled:bg-ink-800 dark:disabled:text-ink-600",
+    "border-transparent bg-transparent text-ink-700 hover:bg-ink-100 active:bg-ink-200 disabled:text-ink-300 dark:text-ink-200 dark:hover:bg-ink-800 dark:active:bg-ink-700 dark:disabled:text-ink-600",
+  danger: `border-linha bg-danger-600 text-white ${PRESSIONAR} disabled:bg-ink-200 disabled:text-ink-500 dark:disabled:bg-ink-800 dark:disabled:text-ink-500`,
 };
 
 const SIZE_CLASSES: Record<Size, string> = {
@@ -58,8 +60,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex items-center justify-center rounded-lg font-medium transition-colors duration-150",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
+        "inline-flex items-center justify-center rounded-xl border-2 font-semibold transition duration-100",
         "disabled:cursor-not-allowed",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],

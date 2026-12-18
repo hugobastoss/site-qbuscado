@@ -82,7 +82,7 @@ type EstadoSancoes =
   | { status: "erro"; mensagem?: string };
 
 // Mesmo cartão em toda a tela: bloco principal, abas e cada bloco lateral.
-const CARTAO = "rounded-[10px] border border-ink-200 bg-white p-5 shadow-card dark:border-ink-700 dark:bg-ink-900 sm:p-6";
+const CARTAO = "rounded-[14px] border-2 border-linha bg-white p-5 shadow-card dark:bg-ink-900 sm:p-6";
 
 function TituloSecao({ icone: Icone, children }: { icone: typeof ShieldAlert; children: React.ReactNode }) {
   return (

@@ -60,7 +60,7 @@ export function QuickSearches({ onSelecionar, idAtivo }: QuickSearchesProps) {
   }
 
   const CLASSE_SETA =
-    "hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink-200 text-ink-500 hover:bg-ink-50 hover:text-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent dark:border-ink-700 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-200";
+    "hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-linha bg-white text-ink-700 hover:bg-ink-50 hover:text-ink-950 disabled:cursor-not-allowed disabled:opacity-30 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800 dark:hover:text-ink-50";
 
   return (
     <Collapsible.Root
@@ -105,7 +105,7 @@ export function QuickSearches({ onSelecionar, idAtivo }: QuickSearchesProps) {
           <div
             ref={scrollRef}
             onScroll={atualizarSetas}
-            className="flex flex-1 gap-2 overflow-x-auto scroll-smooth scrollbar-oculta snap-x snap-mandatory"
+            className="flex flex-1 gap-3 overflow-x-auto scroll-smooth scrollbar-oculta snap-x snap-mandatory pt-1 pr-2 pb-3 pl-1"
           >
             {PESQUISAS_RAPIDAS.map((pesquisa) => {
               const Icone = ICONE_POR_ID[pesquisa.id] ?? Pill;
@@ -116,14 +116,12 @@ export function QuickSearches({ onSelecionar, idAtivo }: QuickSearchesProps) {
                   type="button"
                   onClick={() => onSelecionar(pesquisa)}
                   className={cn(
-                    "flex shrink-0 basis-[43%] snap-start flex-col items-start gap-1 rounded-lg border bg-white p-2.5 text-left transition-all duration-150",
+                    "flex shrink-0 basis-[43%] snap-start flex-col items-start gap-1 rounded-xl border-2 border-linha p-2.5 text-left transition duration-150",
                     "sm:basis-[31%] md:basis-[23%] lg:basis-[calc((100%-2rem)/5)]",
-                    "hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-card-hover dark:hover:border-primary-700",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
-                    "dark:bg-ink-900",
+                    "hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover",
                     ativo
-                      ? "border-primary-300 ring-1 ring-primary-200 dark:border-primary-700 dark:ring-primary-800"
-                      : "border-ink-200 shadow-card dark:border-ink-700",
+                      ? "bg-brand-cyan shadow-nb [&_span]:text-ink-950"
+                      : "bg-white shadow-nb dark:bg-ink-900",
                   )}
                 >
                   <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary-50 text-primary-600 dark:bg-primary-900 dark:text-primary-400">

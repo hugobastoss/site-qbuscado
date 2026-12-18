@@ -13,7 +13,7 @@ export function ResultsHeader({ consultadoEm, atualizando, parcial }: ResultsHea
   return (
     <div className="flex flex-col gap-1 border-b border-ink-200 px-4 py-4 dark:border-ink-700 sm:px-6">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-semibold text-ink-900 dark:text-ink-50">Resultado da pesquisa</h2>
+        <h2 className="text-base font-bold text-ink-900 dark:text-ink-50">Resultado da pesquisa</h2>
         {atualizando && (
           <span className="inline-flex items-center gap-1 text-xs text-primary-600 dark:text-primary-400">
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />

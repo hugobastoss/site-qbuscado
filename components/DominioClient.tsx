@@ -18,7 +18,7 @@ function RegistroCard({ registro }: { registro: RegistroDominio }) {
   const titular = registro.titular;
 
   return (
-    <div className="rounded-[10px] border border-ink-200 bg-white p-5 shadow-card dark:border-ink-700 dark:bg-ink-900 sm:p-6">
+    <div className="rounded-[14px] border-2 border-linha bg-white p-5 shadow-card dark:bg-ink-900 sm:p-6">
       <div className="flex items-start gap-2">
         <Globe className="mt-0.5 h-5 w-5 shrink-0 text-primary-600 dark:text-primary-400" aria-hidden />
         <p className="text-lg font-semibold text-ink-900 dark:text-ink-50">{registro.dominio}</p>
@@ -100,7 +100,7 @@ export function DominioClient() {
     <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <form
         onSubmit={pesquisar}
-        className="rounded-[10px] border border-ink-200 bg-white p-5 shadow-card dark:border-ink-700 dark:bg-ink-900 sm:p-6"
+        className="rounded-[14px] border-2 border-linha bg-white p-5 shadow-card dark:bg-ink-900 sm:p-6"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">

@@ -27,7 +27,7 @@ export function ResultCard({ item, onVerDetalhes }: ResultCardProps) {
   const { truncado, foiTruncado } = truncarTexto(item.objeto, LIMITE_CARACTERES_OBJETO_MOBILE);
 
   return (
-    <article className="rounded-xl border border-ink-200 bg-white p-4 shadow-card dark:border-ink-700 dark:bg-ink-900">
+    <article className="rounded-[14px] border-2 border-linha bg-white p-4 shadow-card dark:bg-ink-900">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-semibold text-ink-900 dark:text-ink-50">
           {item.numeroLicitacao ? `Nº ${item.numeroLicitacao}` : "Número não informado"}

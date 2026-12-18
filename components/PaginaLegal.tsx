@@ -21,8 +21,8 @@ export function PaginaLegal({ titulo, atualizadoEm, children }: PaginaLegalProps
           Voltar para o início
         </Link>
 
-        <div className="mt-6 rounded-[10px] border border-ink-200 bg-white p-6 shadow-card dark:border-ink-700 dark:bg-ink-900 sm:p-8">
-          <h1 className="text-xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">{titulo}</h1>
+        <div className="mt-6 rounded-[14px] border-2 border-linha bg-white p-6 shadow-card dark:bg-ink-900 sm:p-8">
+          <h1 className="text-3xl font-bold tracking-tight text-ink-900 dark:text-ink-50">{titulo}</h1>
           <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">Última atualização: {atualizadoEm}</p>
 
           <div className="mt-6 space-y-8">{children}</div>
@@ -41,7 +41,7 @@ interface SecaoLegalProps {
 export function SecaoLegal({ titulo, children }: SecaoLegalProps) {
   return (
     <section>
-      <h2 className="text-base font-semibold text-ink-900 dark:text-ink-50">{titulo}</h2>
+      <h2 className="text-base font-bold text-ink-900 dark:text-ink-50">{titulo}</h2>
       <div className="mt-2 space-y-2 text-sm leading-relaxed text-ink-700 dark:text-ink-300">{children}</div>
     </section>
   );

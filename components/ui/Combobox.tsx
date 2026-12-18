@@ -128,11 +128,11 @@ export function Combobox({
           autoComplete="off"
           disabled={disabled}
           className={cn(
-            "h-10 w-full rounded-lg border border-ink-200 bg-white pl-9 pr-9 text-sm text-ink-900 placeholder:text-ink-400",
-            "focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100",
+            "h-10 w-full rounded-xl border-2 border-linha bg-white shadow-nb pl-9 pr-9 text-sm text-ink-900 placeholder:text-ink-400",
+            "focus:outline-3 focus:outline-offset-2 focus:outline-accent-600",
             "disabled:bg-ink-50 disabled:text-ink-400",
-            "dark:border-ink-700 dark:bg-ink-900 dark:text-ink-50 dark:placeholder:text-ink-500",
-            "dark:focus:ring-primary-900 dark:disabled:bg-ink-800 dark:disabled:text-ink-600",
+            "dark:bg-ink-900 dark:text-ink-50 dark:placeholder:text-ink-500",
+            "dark:disabled:bg-ink-800 dark:disabled:text-ink-600",
           )}
           placeholder={placeholder}
           value={aberto ? termo : (selecionado?.label ?? "")}
@@ -158,7 +158,7 @@ export function Combobox({
             id={listboxId}
             role="listbox"
             aria-label={label}
-            className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-lg border border-ink-200 bg-white py-1 shadow-popover dark:border-ink-700 dark:bg-ink-900"
+            className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-xl border-2 border-linha bg-white py-1 shadow-popover dark:bg-ink-900"
           >
             {filtradas.length === 0 && (
               <li className="px-3 py-2 text-sm text-ink-500 dark:text-ink-400">{emptyMessage}</li>
@@ -177,7 +177,7 @@ export function Combobox({
                 className={cn(
                   "flex cursor-pointer items-center justify-between px-3 py-2 text-sm",
                   indice === indiceAtivo
-                    ? "bg-primary-50 text-primary-700 dark:bg-primary-900 dark:text-primary-300"
+                    ? "bg-primary-100 font-medium text-ink-950 dark:bg-primary-900 dark:text-primary-100"
                     : "text-ink-700 dark:text-ink-200",
                 )}
               >

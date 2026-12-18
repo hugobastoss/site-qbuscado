@@ -85,11 +85,11 @@ export function Drawer({ aberto, onFechar, titulo, children, rodape, lado = "dir
         tabIndex={-1}
         className={cn(
           "relative flex h-full w-full flex-col bg-white outline-none dark:bg-ink-900",
-          lado === "esquerda" ? "max-w-xs shadow-drawer-esquerda" : "shadow-drawer sm:max-w-lg",
+          lado === "esquerda" ? "max-w-xs border-r-[3px] border-linha shadow-drawer-esquerda" : "border-l-[3px] border-linha shadow-drawer sm:max-w-lg",
         )}
       >
-        <div className="flex items-center justify-between border-b border-ink-200 px-5 py-4 dark:border-ink-700">
-          <h2 id={tituloId} className="text-base font-semibold text-ink-900 dark:text-ink-50">
+        <div className="flex items-center justify-between border-b-2 border-linha px-5 py-4">
+          <h2 id={tituloId} className="text-base font-bold text-ink-900 dark:text-ink-50">
             {titulo}
           </h2>
           <button
@@ -102,7 +102,7 @@ export function Drawer({ aberto, onFechar, titulo, children, rodape, lado = "dir
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-        {rodape && <div className="border-t border-ink-200 px-5 py-4 dark:border-ink-700">{rodape}</div>}
+        {rodape && <div className="border-t-2 border-linha px-5 py-4">{rodape}</div>}
       </div>
     </div>
   );
