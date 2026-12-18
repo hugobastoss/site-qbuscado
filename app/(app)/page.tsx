@@ -33,17 +33,18 @@ export default function InicioPage() {
           <p className="mb-3 text-sm font-bold uppercase tracking-wide text-ink-900 dark:text-ink-50">
             {grupo.titulo}
           </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {/* No celular, 2 colunas com o ícone em cima, como a tela inicial de um app. */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {grupo.itens.map(({ href, label, icone: Icone, beta }) => (
               <Link
                 key={href}
                 href={href}
-                className="flex items-center gap-3 rounded-[14px] border-2 border-linha bg-white p-4 shadow-card transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
+                className="flex min-h-24 flex-col items-start justify-between gap-2.5 rounded-[14px] border-2 border-linha bg-white p-3.5 shadow-card sm:min-h-0 sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:p-4 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-nb-press hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-linha bg-brand-cyan text-ink-950">
                   <Icone className="h-4 w-4" aria-hidden />
                 </span>
-                <span className="flex items-center gap-2 text-sm font-medium text-ink-800 dark:text-ink-100">
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold leading-tight text-ink-800 dark:text-ink-100 sm:font-medium">
                   {label}
                   {beta && <Badge tone="accent">Beta</Badge>}
                 </span>
@@ -65,7 +66,7 @@ export default function InicioPage() {
             <li key={artigo.slug}>
               <Link
                 href={`/guias/${artigo.slug}`}
-                className="flex h-full items-start gap-3 rounded-[14px] border-2 border-linha bg-white p-4 shadow-card transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
+                className="flex h-full items-start gap-3 rounded-[14px] border-2 border-linha bg-white p-4 shadow-card transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-nb-press hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-linha bg-brand-cyan text-ink-950">
                   <BookOpen className="h-4 w-4" aria-hidden />

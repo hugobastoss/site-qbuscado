@@ -48,7 +48,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           aria-describedby={describedBy}
           aria-invalid={!!error || undefined}
           className={cn(
-            "h-10 w-full rounded-xl border-2 bg-white shadow-nb px-3 text-sm text-ink-900 placeholder:text-ink-400",
+            "h-11 w-full sm:h-10 rounded-xl border-2 bg-white shadow-nb px-3 text-base text-ink-900 sm:text-sm placeholder:text-ink-400",
             "focus:outline-3 focus:outline-offset-2 focus:outline-accent-600",
             "disabled:bg-ink-50 disabled:text-ink-400",
             "dark:bg-ink-900 dark:text-ink-50 dark:placeholder:text-ink-500",

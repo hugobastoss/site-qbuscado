@@ -118,7 +118,7 @@ export function QuickSearches({ onSelecionar, idAtivo }: QuickSearchesProps) {
                   className={cn(
                     "flex shrink-0 basis-[43%] snap-start flex-col items-start gap-1 rounded-xl border-2 border-linha p-2.5 text-left transition duration-150",
                     "sm:basis-[31%] md:basis-[23%] lg:basis-[calc((100%-2rem)/5)]",
-                    "hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover",
+                    "hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-nb-press",
                     ativo
                       ? "bg-brand-cyan shadow-nb [&_span]:text-ink-950"
                       : "bg-white shadow-nb dark:bg-ink-900",

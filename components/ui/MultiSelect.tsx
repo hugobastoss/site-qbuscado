@@ -83,7 +83,7 @@ export function MultiSelect({
           aria-labelledby={`${botaoId} ${botaoId}-valor`}
           onClick={() => setAberto((v) => !v)}
           className={cn(
-            "flex h-10 w-full items-center justify-between rounded-xl border-2 border-linha bg-white shadow-nb px-3 text-sm text-ink-900",
+            "flex h-11 w-full sm:h-10 items-center justify-between rounded-xl border-2 border-linha bg-white shadow-nb px-3 text-base text-ink-900 sm:text-sm",
             "focus:outline-3 focus:outline-offset-2 focus:outline-accent-600",
             "dark:bg-ink-900 dark:text-ink-50",
             aberto && "outline-3 outline-offset-2 outline-accent-600",

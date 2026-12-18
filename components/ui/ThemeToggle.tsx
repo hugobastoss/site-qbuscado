@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { CHAVE_TEMA_STORAGE } from "@/lib/theme";
+import { CHAVE_TEMA_STORAGE, aplicarCorDaBarra } from "@/lib/theme";
 
 const ouvintes = new Set<() => void>();
 
@@ -23,6 +23,7 @@ function lerEstadoNoServidor() {
 
 function definirTema(escuro: boolean) {
   document.documentElement.classList.toggle("dark", escuro);
+  aplicarCorDaBarra(escuro);
   try {
     localStorage.setItem(CHAVE_TEMA_STORAGE, escuro ? "dark" : "light");
   } catch {

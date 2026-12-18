@@ -132,7 +132,8 @@ export function ResultsTable({ itens, temFiltrosAtivos }: ResultsTableProps) {
         onScroll={sincronizarDoCabecalho}
         className={cn(
           "sticky z-20 overflow-x-auto scrollbar-fina border-b border-ink-200 bg-white px-4 dark:border-ink-700 dark:bg-ink-900",
-          temFiltrosAtivos ? "top-36" : "top-24",
+          // Abaixo do cabeçalho (h-16 no celular, h-24 a partir de 640 px) e, se houver, da barra de filtros (h-12).
+          temFiltrosAtivos ? "top-28 sm:top-36" : "top-16 sm:top-24",
         )}
       >
         <div

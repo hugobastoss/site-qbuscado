@@ -237,3 +237,25 @@ body {
     height: 0;
   }
 }
+
+/*
+ * Toque com cara de app: sem o retângulo azul que o navegador pinta ao tocar num
+ * link, sem o atraso de clique duplo nos controles e sem o iOS aumentar o texto
+ * sozinho ao girar a tela. Caixas de seleção na cor da marca.
+ */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+a,
+button,
+label,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-primary-500);
+}

@@ -9,7 +9,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <Sidebar />
       {/* min-h: o menu é `fixed` e cobre toda a altura da tela (ver Sidebar.tsx) — sem
           essa altura mínima aqui, o rodapé de uma tela curta apareceria por baixo dele. */}
-      <div className="flex min-h-[calc(100dvh-6rem)] min-w-0 flex-1 flex-col lg:ml-60 lg:menu-recolhido-fora:ml-16">
+      <div className="flex min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-6rem)] min-w-0 flex-1 flex-col lg:ml-60 lg:menu-recolhido-fora:ml-16">
         <div className="mx-auto w-full max-w-7xl flex-1">{children}</div>
         <Footer />
       </div>

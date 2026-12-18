@@ -28,7 +28,10 @@ export function Footer() {
             .
           </p>
 
-          <nav className="flex shrink-0 flex-col gap-2 text-sm" aria-label="Links institucionais">
+          <nav
+            className="grid shrink-0 grid-cols-2 gap-x-6 gap-y-2.5 text-sm sm:flex sm:flex-col sm:gap-2"
+            aria-label="Links institucionais"
+          >
             <Link href="/sobre" className="text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-ink-50">
               Sobre
             </Link>

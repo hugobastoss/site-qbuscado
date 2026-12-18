@@ -40,7 +40,7 @@ export function Pagination({ page, pageSize, total, totalPages, onChangePage, on
   const paginas = construirPaginas(page, totalPages);
 
   return (
-    <div className="sticky bottom-0 z-10 flex flex-col gap-3 rounded-[14px] border-2 border-linha bg-white px-4 py-4 shadow-card dark:bg-ink-900 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div className="z-10 flex lg:sticky lg:bottom-0 flex-col gap-3 rounded-[14px] border-2 border-linha bg-white px-4 py-4 shadow-card dark:bg-ink-900 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <p className="text-sm text-ink-500 dark:text-ink-400">
         Exibindo <span className="font-medium text-ink-700 dark:text-ink-200">{formatarQuantidade(inicio)}</span>–
         <span className="font-medium text-ink-700 dark:text-ink-200">{formatarQuantidade(fim)}</span> de{" "}
@@ -48,7 +48,7 @@ export function Pagination({ page, pageSize, total, totalPages, onChangePage, on
       </p>
 
       <div className="flex items-center gap-3">
-        <div className="w-36">
+        <div className="w-40 sm:w-36">
           <Select
             label="Itens por página"
             hideLabel

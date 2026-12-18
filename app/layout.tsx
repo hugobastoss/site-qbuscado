@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { Header } from "@/components/Header";
-import { SCRIPT_INICIALIZACAO_TEMA } from "@/lib/theme";
+import { COR_BARRA_CLARA, COR_BARRA_ESCURA, SCRIPT_INICIALIZACAO_TEMA } from "@/lib/theme";
 import { SCRIPT_INICIALIZACAO_MENU } from "@/lib/menu-lateral";
 import { URL_DO_SITE } from "@/lib/site";
 import "./globals.css";
@@ -28,6 +28,24 @@ export const metadata: Metadata = {
   title: "QBuscado: Consulta inteligente de dados públicos",
   description:
     "Consulte licitações, empresas, sanções, emendas parlamentares, convênios e outros dados públicos num só lugar, direto das fontes oficiais: PNCP, Receita Federal, Portal da Transparência, TCU e outras.",
+  applicationName: "QBuscado",
+  // Instalado na tela inicial do iPhone, abre em tela cheia, como um app.
+  appleWebApp: { capable: true, title: "QBuscado", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
+};
+
+// "cover" deixa a página ocupar a tela toda, inclusive atrás do notch e da barra de
+// gestos; as áreas seguras são respeitadas com env(safe-area-inset-*) (ver a barra
+// inferior em components/BarraInferior.tsx). A cor da barra do sistema segue o tema:
+// aqui, pela preferência do sistema; com o tema escolhido na mão, por lib/theme.ts.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: COR_BARRA_CLARA },
+    { media: "(prefers-color-scheme: dark)", color: COR_BARRA_ESCURA },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -46,7 +64,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous"
         />
       </head>
-      <body className="flex min-h-full flex-col" suppressHydrationWarning>
+      <body
+        className="flex min-h-full flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0"
+        suppressHydrationWarning
+      >
         <Script id="tema-inicial" strategy="beforeInteractive">
           {SCRIPT_INICIALIZACAO_TEMA + SCRIPT_INICIALIZACAO_MENU}
         </Script>

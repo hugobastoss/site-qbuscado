@@ -4,7 +4,8 @@ import { useCallback, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { BarraInferior } from "@/components/BarraInferior";
 import { MenuFerramentas } from "@/components/MenuFerramentas";
 import { Badge } from "@/components/ui/Badge";
 import { Drawer } from "@/components/ui/Drawer";
@@ -47,35 +48,33 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b-[3px] border-linha bg-white/95 backdrop-blur dark:bg-ink-900/95">
-        {/* 96 px (h-24). Quem gruda embaixo dela conta com essa altura: o menu lateral
-            (Sidebar), a barra de filtros (FiltrosAtivosBar) e o cabeçalho da tabela (ResultsTable). */}
-        <div className="flex h-24 items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
-              className="-ml-2 shrink-0 rounded-lg p-2 text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800 lg:hidden"
-              aria-label="Abrir menu"
-              aria-expanded={gavetaAberta}
-              onClick={(e) => {
-                // O Safari não dá foco a um botão no clique. Com o foco aqui, a gaveta sabe
-                // pra quem devolvê-lo ao fechar (ver components/ui/Drawer.tsx).
-                e.currentTarget.focus();
-                setGavetaAberta(true);
-              }}
-            >
-              <Menu className="h-5 w-5" aria-hidden />
-            </button>
-            <Link href="/" className="flex min-w-0 items-center gap-3 rounded-lg">
+        {/* 64 px (h-16) no celular e 96 px (h-24) a partir de 640 px. Quem gruda embaixo
+            dela conta com essas alturas: o menu lateral (Sidebar), a barra de filtros
+            (FiltrosAtivosBar) e o cabeçalho da tabela (ResultsTable). No celular, o menu
+            abre pela barra inferior (BarraInferior), como num app. */}
+        <div className="flex h-16 items-center justify-between gap-3 px-4 sm:h-24 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            {/* Dentro de um guia, no celular: voltar para a lista, como num app. */}
+            {pathname.startsWith("/guias/") && (
+              <Link
+                href="/guias"
+                aria-label="Voltar para os guias"
+                className="-ml-2 shrink-0 rounded-full p-2 text-ink-700 active:bg-ink-100 dark:text-ink-200 dark:active:bg-ink-800 lg:hidden"
+              >
+                <ArrowLeft className="h-5 w-5" aria-hidden />
+              </Link>
+            )}
+            <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-lg sm:gap-3">
               <Image
                 src="/icone_logo.png"
                 alt=""
                 width={48}
                 height={48}
-                className="h-10 w-10 shrink-0 rounded-xl sm:h-12 sm:w-12"
+                className="h-9 w-9 shrink-0 rounded-xl sm:h-12 sm:w-12"
                 priority
               />
               <div className="min-w-0 leading-tight">
-                <p className="flex items-center gap-2 truncate text-lg font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-xl">
+                <p className="flex items-center gap-2 truncate text-base font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-xl">
                   {pagina?.titulo ?? "QBuscado"}
                   {pagina?.beta && <Badge tone="accent">Beta</Badge>}
                 </p>
@@ -86,7 +85,7 @@ export function Header() {
             </Link>
           </div>
 
-          <div className="hidden items-center gap-2 sm:flex">
+          <div className="flex shrink-0 items-center gap-2">
             <RelogioBrasilia />
             <ThemeToggle />
           </div>
@@ -102,6 +101,8 @@ export function Header() {
           <ThemeToggle variante="linha" />
         </div>
       </Drawer>
+
+      <BarraInferior menuAberto={gavetaAberta} onAbrirMenu={() => setGavetaAberta(true)} />
     </>
   );
 }

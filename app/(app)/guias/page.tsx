@@ -28,7 +28,7 @@ export default function GuiasPage() {
           <li key={artigo.slug}>
             <Link
               href={`/guias/${artigo.slug}`}
-              className="group flex h-full flex-col rounded-[14px] border-2 border-linha bg-white p-5 shadow-card transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
+              className="group flex h-full flex-col rounded-[14px] border-2 border-linha bg-white p-5 shadow-card transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-nb-press hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
             >
               <h2 className="text-base font-bold text-ink-900 group-hover:text-primary-700 dark:text-ink-50 dark:group-hover:text-primary-300">
                 {artigo.titulo}
