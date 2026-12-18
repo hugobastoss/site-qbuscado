@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   description: "Como o QBuscado trata dados ao pesquisar licitações públicas do PNCP.",
 };
 
-const ATUALIZADO_EM = "2 de outubro de 2026";
+const ATUALIZADO_EM = "18 de dezembro de 2026";
+
+const CLASSE_LINK = "font-medium text-primary-600 hover:underline dark:text-primary-400";
 
 export default function PoliticaDePrivacidadePage() {
   return (
@@ -15,7 +17,8 @@ export default function PoliticaDePrivacidadePage() {
       <SecaoLegal titulo="1. Resumo">
         <p>
           O QBuscado não exige cadastro, login ou qualquer dado pessoal para ser usado. Esta página
-          explica, de forma direta, o pouco que precisamos saber para o site funcionar.
+          explica, de forma direta, o pouco que precisamos saber para o site funcionar. O site exibe anúncios
+          do Google AdSense, que usam cookies do Google, como descrito na seção 4.
         </p>
       </SecaoLegal>
 
@@ -38,10 +41,50 @@ export default function PoliticaDePrivacidadePage() {
         </p>
       </SecaoLegal>
 
-      <SecaoLegal titulo="4. Cookies">
+      <SecaoLegal titulo="4. Cookies e publicidade">
         <p>
-          Não utilizamos cookies de rastreamento, publicidade ou análise de comportamento. Tudo o que fica
-          guardado no seu navegador é o que está descrito acima.
+          O QBuscado não cria cookies próprios. Para manter o site gratuito, exibimos anúncios do Google
+          AdSense, e é o Google, não o QBuscado, que usa cookies e tecnologias semelhantes para isso:
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Fornecedores terceiros, incluindo o Google, usam cookies para exibir anúncios com base nas suas
+            visitas anteriores a este e a outros sites.
+          </li>
+          <li>
+            Com os cookies de publicidade, o Google e os parceiros dele podem exibir anúncios com base nas
+            suas visitas ao QBuscado e/ou a outros sites na internet.
+          </li>
+          <li>
+            Você pode desativar a publicidade personalizada nas{" "}
+            <a
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={CLASSE_LINK}
+            >
+              Configurações de anúncios do Google
+            </a>
+            . Também é possível desativar o uso de cookies de outros fornecedores de publicidade
+            personalizada em{" "}
+            <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className={CLASSE_LINK}>
+              aboutads.info
+            </a>
+            .
+          </li>
+        </ul>
+        <p>
+          Veja{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites?hl=pt-BR"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={CLASSE_LINK}
+          >
+            como o Google usa as informações de sites que usam os serviços dele
+          </a>
+          . Você também pode bloquear ou apagar cookies nas configurações do seu navegador. Os anúncios
+          continuam aparecendo, só que sem personalização.
         </p>
       </SecaoLegal>
 
@@ -76,7 +119,17 @@ export default function PoliticaDePrivacidadePage() {
       <SecaoLegal titulo="7. Compartilhamento com terceiros">
         <p>
           Não vendemos, alugamos ou compartilhamos dados de visitantes com terceiros, pelo simples fato de
-          não coletarmos dados pessoais além do descrito acima. O rodapé do site traz um link para um quadro
+          não coletarmos dados pessoais além do descrito acima. A exceção são os cookies de publicidade do
+          Google, explicados na seção 4, que o próprio Google trata conforme a{" "}
+          <a
+            href="https://policies.google.com/privacy?hl=pt-BR"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={CLASSE_LINK}
+          >
+            política de privacidade do Google
+          </a>
+          . O rodapé do site traz um link para um quadro
           de sugestões e relatos de bugs, hospedado na UserJot. Esse link leva a um site de terceiro,
           independente do QBuscado: qualquer informação enviada por lá (inclusive e-mail, se você optar por
           se identificar) é tratada conforme a{" "}
@@ -94,8 +147,8 @@ export default function PoliticaDePrivacidadePage() {
 
       <SecaoLegal titulo="8. Seus direitos (LGPD)">
         <p>
-          Como não processamos dados pessoais além de informações técnicas de infraestrutura, a maior parte
-          dos direitos previstos na Lei Geral de Proteção de Dados (LGPD) não se aplica operacionalmente ao
+          Como não processamos dados pessoais além de informações técnicas de infraestrutura (os cookies de
+          publicidade são tratados pelo Google, como explicado na seção 4), a maior parte dos direitos previstos na Lei Geral de Proteção de Dados (LGPD) não se aplica operacionalmente ao
           uso deste site. Ainda assim, se quiser exercer algum direito ou tirar dúvidas, entre em contato
           pelos canais indicados abaixo. Veja a página de{" "}
           <Link href="/lgpd" className="font-medium text-primary-600 hover:underline dark:text-primary-400">

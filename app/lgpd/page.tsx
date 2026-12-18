@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Como o QBuscado trata dados pessoais à luz da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).",
 };
 
-const ATUALIZADO_EM = "2 de outubro de 2026";
+const ATUALIZADO_EM = "18 de dezembro de 2026";
 
 export default function LgpdPage() {
   return (
@@ -27,7 +27,13 @@ export default function LgpdPage() {
         <p>
           O QBuscado não exige cadastro e não coleta dados pessoais de quem visita o site. As poucas
           informações guardadas (tema claro/escuro, menu recolhido, últimas empresas consultadas) ficam só
-          no seu navegador, nunca em nossos servidores, e não identificam ninguém.
+          no seu navegador, nunca em nossos servidores, e não identificam ninguém. Os anúncios exibidos no
+          site vêm do Google AdSense, e os cookies de publicidade usados por eles são tratados pelo Google,
+          como explicado na seção 4 da{" "}
+          <Link href="/politica-de-privacidade" className="font-medium text-primary-600 hover:underline dark:text-primary-400">
+            Política de Privacidade
+          </Link>
+          .
         </p>
         <p>
           Os dados pessoais que aparecem nos <strong>resultados de consulta</strong> (sócios de empresas,

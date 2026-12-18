@@ -32,6 +32,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`h-full antialiased ${inter.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Google AdSense (anúncios automáticos). Fica no <head> de todas as
+            páginas porque é o que o Google pede e onde ele verifica o site. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3182317110126336"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <Script id="tema-inicial" strategy="beforeInteractive">
           {SCRIPT_INICIALIZACAO_TEMA + SCRIPT_INICIALIZACAO_MENU}
