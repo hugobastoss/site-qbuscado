@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
+import { BookOpen } from "lucide-react";
+import { ARTIGOS } from "@/lib/guias";
 import { GRUPOS } from "@/lib/menu-ferramentas";
 
 export const metadata: Metadata = {
@@ -53,6 +55,30 @@ export default function InicioPage() {
           </div>
         </div>
       ))}
+
+      <div>
+        <div className="mb-2 flex items-baseline justify-between gap-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">Guias</p>
+          <Link href="/guias" className="text-xs font-medium text-primary-600 hover:underline dark:text-primary-400">
+            Ver todos
+          </Link>
+        </div>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {ARTIGOS.slice(0, 6).map((artigo) => (
+            <li key={artigo.slug}>
+              <Link
+                href={`/guias/${artigo.slug}`}
+                className="flex h-full items-start gap-3 rounded-[10px] border border-ink-200 bg-white p-4 shadow-card transition-colors hover:border-primary-300 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:hover:border-primary-700 dark:hover:bg-ink-800"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-ink-50 text-primary-600 dark:border-ink-700 dark:bg-ink-800 dark:text-primary-400">
+                  <BookOpen className="h-4 w-4" aria-hidden />
+                </span>
+                <span className="text-sm font-medium text-ink-800 dark:text-ink-100">{artigo.titulo}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

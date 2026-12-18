@@ -42,7 +42,7 @@ export function Header() {
   // Sem entrada pra rota atual (a "/", a tela de pouso, e qualquer rota nova
   // ainda não cadastrada): mostra o nome do site em vez do título de uma ferramenta.
   // O ícone, porém, é sempre a logo — só o título e a descrição mudam por tela.
-  const pagina = CABECALHOS[pathname];
+  const pagina = CABECALHOS[pathname] ?? (pathname.startsWith("/guias/") ? CABECALHOS["/guias"] : undefined);
 
   return (
     <>

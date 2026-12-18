@@ -35,6 +35,9 @@ export function Footer() {
             <Link href="/contato" className="text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-ink-50">
               Contato
             </Link>
+            <Link href="/guias" className="text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-ink-50">
+              Guias
+            </Link>
             <Link href="/ajuda" className="text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-ink-50">
               Ajuda
             </Link>

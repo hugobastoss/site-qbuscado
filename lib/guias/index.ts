@@ -1,0 +1,44 @@
+import type { Artigo } from "./tipos";
+import { artigo as encontrarLicitacoes } from "./como-encontrar-licitacoes-abertas";
+import { artigo as primeiraLicitacao } from "./como-participar-da-primeira-licitacao";
+import { artigo as ataRegistroPreco } from "./ata-de-registro-de-preco-e-adesao";
+import { artigo as empenhoLiquidacaoPagamento } from "./empenho-liquidacao-e-pagamento";
+import { artigo as checarFornecedor } from "./como-checar-um-fornecedor";
+import { artigo as ceisCnep } from "./ceis-e-cnep-empresas-sancionadas";
+import { artigo as emendas } from "./como-acompanhar-emendas-parlamentares";
+
+export type { Artigo } from "./tipos";
+
+/**
+ * Todos os artigos de /guias, na ordem em que aparecem na lista. Um artigo novo:
+ * crie o arquivo em lib/guias/ (copie um existente) e acrescente-o aqui. O sitemap,
+ * a lista de guias e o "Leia também" das ferramentas se atualizam sozinhos.
+ */
+export const ARTIGOS: Artigo[] = [
+  encontrarLicitacoes,
+  primeiraLicitacao,
+  ataRegistroPreco,
+  empenhoLiquidacaoPagamento,
+  checarFornecedor,
+  ceisCnep,
+  emendas,
+];
+
+export function buscarArtigo(slug: string): Artigo | undefined {
+  return ARTIGOS.find((a) => a.slug === slug);
+}
+
+/** Artigos que citam uma ferramenta (por exemplo "/licitacoes"). */
+export function artigosDaFerramenta(caminho: string): Artigo[] {
+  return ARTIGOS.filter((a) => a.ferramentas.includes(caminho));
+}
+
+/** "2026-12-18" -> "18 de dezembro de 2026", sem depender do fuso de quem roda. */
+export function formatarDataArtigo(iso: string): string {
+  const [ano, mes, dia] = iso.split("-").map(Number);
+  const meses = [
+    "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+  ];
+  return `${dia} de ${meses[mes - 1]} de ${ano}`;
+}

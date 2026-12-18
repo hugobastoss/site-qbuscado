@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AJUDA_FERRAMENTAS } from "@/lib/ajuda-ferramentas";
+import { artigosDaFerramenta } from "@/lib/guias";
 import { GUIAS_FERRAMENTAS } from "@/lib/guias-ferramentas";
 
 const CLASSE_SUBTITULO = "text-sm font-semibold text-ink-900 dark:text-ink-50";
@@ -15,6 +16,7 @@ export function GuiaFerramenta({ caminho }: { caminho: string }) {
   const guia = GUIAS_FERRAMENTAS[caminho];
   if (!guia) return null;
   const ajuda = AJUDA_FERRAMENTAS[caminho];
+  const leiaTambem = artigosDaFerramenta(caminho);
   const idTitulo = `guia-${caminho.replace(/\W/g, "")}`;
 
   return (
@@ -74,6 +76,24 @@ export function GuiaFerramenta({ caminho }: { caminho: string }) {
             ))}
           </dl>
         </div>
+
+        {leiaTambem.length > 0 && (
+          <div className="mt-6">
+            <h3 className={CLASSE_SUBTITULO}>Leia também</h3>
+            <ul className={`mt-2 max-w-3xl list-disc space-y-1.5 pl-5 ${CLASSE_TEXTO}`}>
+              {leiaTambem.map((artigo) => (
+                <li key={artigo.slug}>
+                  <Link
+                    href={`/guias/${artigo.slug}`}
+                    className="font-medium text-primary-600 hover:underline dark:text-primary-400"
+                  >
+                    {artigo.titulo}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <p className="mt-6 border-t border-ink-100 pt-4 text-xs text-ink-500 dark:border-ink-800 dark:text-ink-400">
           Veja o que cada consulta do QBuscado faz na página de{" "}

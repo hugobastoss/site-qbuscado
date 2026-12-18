@@ -16,6 +16,11 @@ export const CABECALHOS: Record<string, CabecalhoPagina> = {
     titulo: "Ajuda",
     descricao: "O que cada busca traz, e de onde vem a informação.",
   },
+  // Vale também para cada artigo em /guias/[slug] (ver components/Header.tsx).
+  "/guias": {
+    titulo: "Guias",
+    descricao: "Explicações práticas sobre licitações, contratos e dinheiro público.",
+  },
   "/licitacoes": {
     titulo: "Licitações",
     descricao: "Busque licitações em aberto, direto nas fontes oficiais do PNCP.",
