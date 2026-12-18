@@ -6,6 +6,12 @@ import { artigo as empenhoLiquidacaoPagamento } from "./empenho-liquidacao-e-pag
 import { artigo as checarFornecedor } from "./como-checar-um-fornecedor";
 import { artigo as ceisCnep } from "./ceis-e-cnep-empresas-sancionadas";
 import { artigo as emendas } from "./como-acompanhar-emendas-parlamentares";
+import { artigo as pregaoEletronico } from "./como-funciona-o-pregao-eletronico";
+import { artigo as dispensa } from "./dispensa-de-licitacao";
+import { artigo as convenios } from "./convenios-federais";
+import { artigo as numeroProcesso } from "./numero-do-processo-judicial";
+import { artigo as ncm } from "./como-encontrar-o-ncm";
+import { artigo as registroAnvisa } from "./registro-anvisa-produtos-para-saude";
 
 export type { Artigo } from "./tipos";
 
@@ -17,11 +23,17 @@ export type { Artigo } from "./tipos";
 export const ARTIGOS: Artigo[] = [
   encontrarLicitacoes,
   primeiraLicitacao,
+  pregaoEletronico,
+  dispensa,
   ataRegistroPreco,
   empenhoLiquidacaoPagamento,
   checarFornecedor,
   ceisCnep,
   emendas,
+  convenios,
+  numeroProcesso,
+  ncm,
+  registroAnvisa,
 ];
 
 export function buscarArtigo(slug: string): Artigo | undefined {

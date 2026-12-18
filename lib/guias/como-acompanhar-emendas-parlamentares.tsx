@@ -21,12 +21,12 @@ function Conteudo() {
       <Secao titulo="Os tipos de emenda">
         <Lista>
           <Item>
-            <strong>Individuais:</strong> apresentadas por cada deputado ou senador. Desde 2015 são de execução
-            obrigatória, dentro dos limites previstos na Constituição.
+            <strong>Individuais:</strong> apresentadas por cada deputado ou senador. São de execução obrigatória desde
+            a Emenda Constitucional nº 86/2015, dentro dos limites previstos na Constituição.
           </Item>
           <Item>
             <strong>De bancada:</strong> apresentadas em conjunto pelos parlamentares de um mesmo estado. Também passaram
-            a ser de execução obrigatória, a partir de 2019.
+            a ser de execução obrigatória, com a Emenda Constitucional nº 100/2019.
           </Item>
           <Item>
             <strong>De comissão:</strong> apresentadas pelas comissões permanentes da Câmara e do Senado.
