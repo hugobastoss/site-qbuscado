@@ -1,5 +1,6 @@
 import {
   Building2,
+  FileSignature,
   FileStack,
   Globe,
   Handshake,
@@ -38,6 +39,7 @@ export const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
     itens: [
       { href: "/licitacoes", label: "Licitações", icone: Search },
       { href: "/atas", label: "Atas", icone: FileStack },
+      { href: "/declaracoes", label: "Declarações", icone: FileSignature },
       // As duas telas de empenhos (Amazonas e federal) têm abas entre si.
       { href: "/empenhos-am", label: "Empenhos", icone: Receipt, ativoEm: ["/empenhos-am", "/empenhos-federal"] },
       { href: "/convenios", label: "Convênios", icone: Handshake },

@@ -25,6 +25,10 @@ export const CABECALHOS: Record<string, CabecalhoPagina> = {
     titulo: "Licitações",
     descricao: "Busque licitações em aberto, direto nas fontes oficiais do PNCP.",
   },
+  "/declaracoes": {
+    titulo: "Gerador de declarações",
+    descricao: "Declarações para licitação prontas para assinar, em Word ou PDF.",
+  },
   "/atas": {
     titulo: "Atas de registro de preço",
     descricao: "Atas vigentes publicadas no PNCP, com possibilidade de adesão.",

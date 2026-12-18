@@ -1,0 +1,350 @@
+import type { DadosEmpresa } from "@/lib/declaracoes/tipos";
+
+/**
+ * Modelos de declaração do gerador (/declaracoes).
+ *
+ * Como o texto é escrito:
+ * - O corpo começa logo depois da abertura "A empresa X, inscrita no CNPJ...,
+ *   por intermédio de..., DECLARA, [para fins de participação no ...,]", que é
+ *   montada em lib/declaracoes/montar.ts. Por isso o corpo começa sempre com
+ *   "sob as penas da lei, que" ou "que" (minúsculo).
+ * - Cada linha vira um parágrafo. Linhas que começam com "a) ", "( ) " ou
+ *   "(X) " saem como itens de lista.
+ * - {{CAMPO}} é trocado pelo dado do formulário; **texto** sai em negrito.
+ * - {{OPCOES}} vira uma linha "( )" por opção, com X na escolhida.
+ * - {{CAMPO_x}} é um campo próprio do modelo, listado em `campos`.
+ * - {{DO_ORGAO}}, {{DO_EDITAL}} e {{PARA_REPRESENTAR}} saem com o artigo certo
+ *   ("do Município", "da Prefeitura"); ver lib/declaracoes/montar.ts.
+ *
+ * As citações de lei foram conferidas no texto da Lei nº 14.133/2021 publicado
+ * no Planalto. Ao mudar um fundamento, confira de novo lá.
+ */
+
+export type Categoria = "habilitacao" | "trabalhista" | "proposta" | "porte" | "representacao";
+
+export const CATEGORIAS: { id: Categoria; titulo: string }[] = [
+  { id: "habilitacao", titulo: "Habilitação e impedimentos" },
+  { id: "trabalhista", titulo: "Trabalho e reserva de cargos" },
+  { id: "proposta", titulo: "Proposta e condições do edital" },
+  { id: "porte", titulo: "Porte e regime tributário" },
+  { id: "representacao", titulo: "Representação" },
+];
+
+export interface CampoModelo {
+  id: string;
+  rotulo: string;
+  placeholder?: string;
+}
+
+export interface Modelo {
+  id: string;
+  titulo: string;
+  categoria: Categoria;
+  /** Base legal, mostrada na lista e na prévia. */
+  fundamento: string;
+  /** Para que serve, em uma frase. */
+  resumo: string;
+  /** Entra no atalho "Mais pedidas". */
+  maisPedida?: boolean;
+  /** "padrao" = começa com a qualificação da empresa + DECLARA; "nenhuma" = o corpo é o texto inteiro. */
+  abertura: "padrao" | "nenhuma";
+  corpo: string;
+  opcoes?: string[];
+  /** Opção marcada de início, a partir dos dados da empresa. */
+  opcaoInicial?: (empresa: DadosEmpresa) => number | null;
+  campos?: CampoModelo[];
+  /** Motivo para a declaração não se aplicar a esta empresa, ou null. */
+  indisponivel?: (empresa: DadosEmpresa) => string | null;
+  /** Força quem assina, independente da escolha geral. */
+  assinante?: "representante";
+}
+
+export const MODELOS: Modelo[] = [
+  /* ------------------------------------------------ habilitação */
+  {
+    id: "requisitos-habilitacao",
+    titulo: "Declaração de cumprimento dos requisitos de habilitação",
+    categoria: "habilitacao",
+    fundamento: "Lei 14.133/2021, art. 63, I",
+    resumo: "Afirma que a empresa atende a todas as exigências de habilitação do edital.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que cumpre plenamente os requisitos de habilitação exigidos no edital e em seus anexos, respondendo pela veracidade das informações prestadas, na forma do art. 63, inciso I, da Lei nº 14.133/2021.",
+  },
+  {
+    id: "fatos-impeditivos",
+    titulo: "Declaração de inexistência de fatos impeditivos",
+    categoria: "habilitacao",
+    fundamento: "Modelo usual dos editais",
+    resumo: "Afirma que não há fato, nem mesmo posterior, que impeça a habilitação da empresa.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que até a presente data inexistem fatos impeditivos, inclusive supervenientes, à sua habilitação no presente processo licitatório, ciente da obrigatoriedade de comunicar ocorrências posteriores à Administração.",
+  },
+  {
+    id: "sem-sancao",
+    titulo: "Declaração de que não está impedida de licitar nem foi declarada inidônea",
+    categoria: "habilitacao",
+    fundamento: "Lei 14.133/2021, art. 14, III, e art. 156, III e IV",
+    resumo: "Afirma que a empresa não cumpre sanção que a impeça de participar da licitação.",
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que não cumpre sanção de impedimento de licitar e contratar nem foi declarada inidônea para licitar ou contratar com a Administração Pública, não se enquadrando no impedimento do art. 14, inciso III, da Lei nº 14.133/2021.",
+  },
+  {
+    id: "ausencia-vinculo",
+    titulo: "Declaração de ausência de vínculo com agentes do órgão",
+    categoria: "habilitacao",
+    fundamento: "Lei 14.133/2021, art. 14, IV",
+    resumo: "Afirma que a empresa não tem vínculo nem parentesco com quem dirige o órgão ou atua na licitação.",
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que não mantém vínculo de natureza técnica, comercial, econômica, financeira, trabalhista ou civil com dirigente do órgão ou entidade contratante, nem com agente público que desempenhe função na licitação ou atue na fiscalização ou na gestão do contrato, e que não possui, em seu quadro societário ou de administração, cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau, dessas pessoas, nos termos do art. 14, inciso IV, da Lei nº 14.133/2021.",
+  },
+  {
+    id: "nepotismo",
+    titulo: "Declaração de não contratação de parentes (vedação ao nepotismo)",
+    categoria: "habilitacao",
+    fundamento: "Lei 14.133/2021, art. 48, parágrafo único",
+    resumo: "Compromete a empresa a não contratar parentes de agentes do órgão durante o contrato.",
+    abertura: "padrao",
+    corpo:
+      "que não contratará, durante a vigência do contrato, cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau, de dirigente {{DO_ORGAO}} ou de agente público que desempenhe função na licitação ou atue na fiscalização ou na gestão do contrato, nos termos do art. 48, parágrafo único, da Lei nº 14.133/2021.",
+  },
+  {
+    id: "socios-sem-condenacao",
+    titulo: "Declaração de que não há condenação por trabalho infantil ou escravo",
+    categoria: "habilitacao",
+    fundamento: "Lei 14.133/2021, art. 14, VI",
+    resumo: "Afirma que a empresa não foi condenada, nos últimos 5 anos, por trabalho infantil ou análogo ao de escravo.",
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que, nos 5 (cinco) anos anteriores à divulgação do edital, não foi condenada judicialmente, com trânsito em julgado, por exploração de trabalho infantil, por submissão de trabalhadores a condições análogas às de escravo ou por contratação de adolescentes nos casos vedados pela legislação trabalhista, não se enquadrando no impedimento do art. 14, inciso VI, da Lei nº 14.133/2021.",
+  },
+  {
+    id: "documentos-verdadeiros",
+    titulo: "Declaração de veracidade dos documentos e informações",
+    categoria: "habilitacao",
+    fundamento: "Lei 14.133/2021, art. 155, VIII; Código Penal, art. 299",
+    resumo: "Afirma que os documentos apresentados são verdadeiros, ciente das penas por declaração falsa.",
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que os documentos e as informações apresentados neste processo são fiéis e verdadeiros, ciente de que a apresentação de declaração ou documentação falsa constitui infração prevista no art. 155, inciso VIII, da Lei nº 14.133/2021, sem prejuízo das sanções penais cabíveis, inclusive a do art. 299 do Código Penal.",
+  },
+
+  /* ------------------------------------------------ trabalhista */
+  {
+    id: "menor",
+    titulo: "Declaração de não emprego de menor",
+    categoria: "trabalhista",
+    fundamento: "Lei 14.133/2021, art. 68, VI; Constituição Federal, art. 7º, XXXIII",
+    resumo: "Afirma que a empresa cumpre a proibição constitucional de trabalho de menores.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que cumpre o disposto no inciso XXXIII do art. 7º da Constituição Federal, não empregando menor de 18 (dezoito) anos em trabalho noturno, perigoso ou insalubre, nem menor de 16 (dezesseis) anos em qualquer trabalho, salvo na condição de aprendiz, a partir de 14 (quatorze) anos, nos termos do art. 68, inciso VI, da Lei nº 14.133/2021.",
+  },
+  {
+    id: "trabalho-degradante",
+    titulo: "Declaração de não utilização de trabalho degradante ou forçado",
+    categoria: "trabalhista",
+    fundamento: "Constituição Federal, art. 1º, III e IV, e art. 5º, III",
+    resumo: "Afirma que não há trabalho degradante ou forçado na cadeia produtiva da empresa.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que não possui, em sua cadeia produtiva, empregados executando trabalho degradante ou forçado, observando o disposto nos incisos III e IV do art. 1º e no inciso III do art. 5º da Constituição Federal.",
+  },
+  {
+    id: "reserva-cargos",
+    titulo: "Declaração de cumprimento da reserva de cargos para pessoa com deficiência",
+    categoria: "trabalhista",
+    fundamento: "Lei 14.133/2021, art. 63, IV; Lei 8.213/1991, art. 93",
+    resumo: "Informa se a empresa cumpre a cota de pessoa com deficiência ou se não está sujeita a ela.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, para fins do art. 63, inciso IV, da Lei nº 14.133/2021, que:\n{{OPCOES}}",
+    opcoes: [
+      "cumpre as exigências de reserva de cargos para pessoa com deficiência e para reabilitado da Previdência Social previstas no art. 93 da Lei nº 8.213/1991 e em outras normas específicas;",
+      "não está sujeita à reserva de cargos do art. 93 da Lei nº 8.213/1991, por possuir menos de 100 (cem) empregados.",
+    ],
+    opcaoInicial: () => 0,
+  },
+  {
+    id: "reserva-cargos-execucao",
+    titulo: "Declaração de manutenção da reserva de cargos durante o contrato",
+    categoria: "trabalhista",
+    fundamento: "Lei 14.133/2021, art. 116",
+    resumo: "Compromete a empresa a manter as cotas legais durante toda a execução do contrato.",
+    abertura: "padrao",
+    corpo:
+      "que, ao longo de toda a execução do contrato, cumprirá a reserva de cargos prevista em lei para pessoa com deficiência, para reabilitado da Previdência Social e para aprendiz, bem como as reservas de cargos previstas em outras normas específicas, nos termos do art. 116 da Lei nº 14.133/2021.",
+  },
+
+  /* ------------------------------------------------ proposta */
+  {
+    id: "custos-trabalhistas",
+    titulo: "Declaração de que a proposta compreende os custos trabalhistas",
+    categoria: "proposta",
+    fundamento: "Lei 14.133/2021, art. 63, § 1º",
+    resumo: "Afirma que o preço proposto cobre todos os direitos trabalhistas. A falta dela desclassifica a proposta.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que sua proposta econômica compreende a integralidade dos custos para atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas de trabalho e nos termos de ajustamento de conduta vigentes na data de entrega da proposta, nos termos do art. 63, § 1º, da Lei nº 14.133/2021.",
+  },
+  {
+    id: "elaboracao-independente",
+    titulo: "Declaração de elaboração independente de proposta",
+    categoria: "proposta",
+    fundamento: "Modelo usual dos editais",
+    resumo: "Afirma que a proposta foi feita sem combinação com outros participantes.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, em especial do art. 299 do Código Penal, que:\n" +
+      "a) a proposta apresentada foi elaborada de maneira independente, e seu conteúdo não foi, no todo ou em parte, direta ou indiretamente, informado a, discutido com ou recebido de qualquer outro participante potencial ou de fato da licitação, por qualquer meio ou pessoa;\n" +
+      "b) a intenção de apresentar a proposta não foi informada a, discutida com ou recebida de qualquer outro participante potencial ou de fato da licitação, por qualquer meio ou pessoa;\n" +
+      "c) não tentou, por qualquer meio ou pessoa, influir na decisão de qualquer outro participante quanto a participar ou não da licitação;\n" +
+      "d) o conteúdo da proposta não será, no todo ou em parte, direta ou indiretamente, comunicado a ou discutido com qualquer outro participante antes da adjudicação do objeto;\n" +
+      "e) o conteúdo da proposta não foi, no todo ou em parte, informado a, discutido com ou recebido de qualquer integrante do órgão licitante antes da abertura oficial das propostas; e\n" +
+      "f) está plenamente ciente do teor e da extensão desta declaração e detém plenos poderes e informações para firmá-la.",
+  },
+  {
+    id: "ciencia-edital",
+    titulo: "Declaração de ciência e concordância com o edital",
+    categoria: "proposta",
+    fundamento: "Lei 14.133/2021, art. 67, VI",
+    resumo: "Afirma que a empresa conhece as condições do edital e as aceita.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "que tomou conhecimento de todas as informações e das condições locais para o cumprimento das obrigações objeto da licitação e que concorda integralmente com as condições estabelecidas no edital e em seus anexos.",
+  },
+  {
+    id: "vistoria",
+    titulo: "Declaração de vistoria ou de conhecimento das condições locais",
+    categoria: "proposta",
+    fundamento: "Lei 14.133/2021, art. 63, §§ 2º e 3º",
+    resumo:
+      "Informa se a empresa fez a vistoria ou se a substitui por esta declaração. A lei prevê que a declaração substitutiva seja assinada pelo responsável técnico.",
+    abertura: "padrao",
+    corpo: "que:\n{{OPCOES}}",
+    opcoes: [
+      "realizou vistoria no local de execução do objeto em {{CAMPO_data}}, tomando conhecimento das informações e condições necessárias à elaboração da proposta;",
+      "optou por não realizar a vistoria e conhece plenamente as condições e peculiaridades da contratação, nos termos do art. 63, § 3º, da Lei nº 14.133/2021, assumindo a responsabilidade por essa opção, sem direito a pleitear alterações contratuais, acréscimos de preço ou prorrogação de prazos por esse motivo.",
+    ],
+    campos: [{ id: "data", rotulo: "Data da vistoria (se realizada)", placeholder: "Ex.: 10/12/2026" }],
+  },
+  {
+    id: "recebimento-edital",
+    titulo: "Declaração de recebimento do edital e seus anexos",
+    categoria: "proposta",
+    fundamento: "Modelo usual dos editais",
+    resumo: "Confirma que a empresa recebeu o edital e todas as informações para fazer a proposta.",
+    abertura: "padrao",
+    corpo:
+      "que recebeu {{DO_ORGAO}} cópia do edital e de seus anexos, bem como todas as informações e exigências necessárias à formulação de sua proposta e à apresentação dos documentos de habilitação.",
+  },
+  {
+    id: "disponibilidade-tecnica",
+    titulo: "Declaração de disponibilidade de equipe, instalações e equipamentos",
+    categoria: "proposta",
+    fundamento: "Lei 14.133/2021, art. 67, III",
+    resumo: "Afirma que a empresa terá pessoal, instalações e equipamentos para executar o objeto.",
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que dispõe, ou disporá na data da contratação, de equipe técnica, instalações, equipamentos e demais recursos adequados e disponíveis para a plena execução do objeto da licitação, conforme as especificações do edital e de seus anexos.",
+  },
+  {
+    id: "responsavel-tecnico",
+    titulo: "Declaração de indicação do responsável técnico",
+    categoria: "proposta",
+    fundamento: "Lei 14.133/2021, art. 67, III",
+    resumo: "Indica o profissional que vai responder tecnicamente pela execução do contrato.",
+    abertura: "padrao",
+    corpo:
+      "que o profissional abaixo indicado será o responsável técnico pela execução do objeto e atuará efetivamente nos serviços, comprometendo-se a mantê-lo durante a vigência do contrato e a só substituí-lo por profissional de experiência equivalente ou superior, mediante prévia aprovação da Administração:\n" +
+      "- Nome: {{CAMPO_nome}}\n" +
+      "- Registro profissional: {{CAMPO_registro}}\n" +
+      "- Vínculo com a empresa: {{CAMPO_vinculo}}",
+    campos: [
+      { id: "nome", rotulo: "Nome do responsável técnico" },
+      { id: "registro", rotulo: "Registro profissional", placeholder: "Ex.: CREA-AM nº 12345" },
+      { id: "vinculo", rotulo: "Vínculo com a empresa", placeholder: "Ex.: sócio, empregado, contrato de prestação de serviço" },
+    ],
+  },
+  {
+    id: "nao-prorrogacao-ata",
+    titulo: "Declaração de não interesse na prorrogação da ata de registro de preços",
+    categoria: "proposta",
+    fundamento: "Lei 14.133/2021, art. 84",
+    resumo: "Informa que a empresa não quer prorrogar a ata. Se o edital tiver modelo próprio, use o dele.",
+    abertura: "padrao",
+    corpo:
+      "que não tem interesse na prorrogação da vigência da Ata de Registro de Preços decorrente {{DO_EDITAL}}, comprometendo-se a cumprir as obrigações assumidas até o fim do prazo originalmente fixado.",
+  },
+
+  /* ------------------------------------------------ porte e tributário */
+  {
+    id: "me-epp",
+    titulo: "Declaração de enquadramento como MEI, microempresa ou empresa de pequeno porte",
+    categoria: "porte",
+    fundamento: "Lei Complementar 123/2006, art. 3º; Lei 14.133/2021, art. 4º, § 2º",
+    resumo:
+      "Garante o tratamento diferenciado da LC 123. Inclui a declaração do limite de contratos no ano, que a Lei 14.133 exige.",
+    maisPedida: true,
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que se enquadra como:\n{{OPCOES}}\n" +
+      "nos termos da Lei Complementar nº 123/2006, não incorrendo em nenhuma das vedações do § 4º do seu art. 3º, e que, no ano-calendário de realização desta licitação, ainda não celebrou contratos com a Administração Pública cujos valores somados extrapolem a receita bruta máxima admitida para enquadramento como empresa de pequeno porte, nos termos do art. 4º, § 2º, da Lei nº 14.133/2021, estando apta a usufruir do tratamento favorecido.",
+    opcoes: ["Microempreendedor Individual (MEI)", "Microempresa (ME)", "Empresa de Pequeno Porte (EPP)"],
+    opcaoInicial: (empresa) => ({ MEI: 0, ME: 1, EPP: 2 } as Record<string, number>)[empresa.porte] ?? null,
+    indisponivel: (empresa) =>
+      empresa.porte === "DEMAIS" ? "O porte informado não é MEI, ME nem EPP." : null,
+  },
+  {
+    id: "regime-tributario",
+    titulo: "Declaração de regime tributário",
+    categoria: "porte",
+    fundamento: "Modelo usual dos editais",
+    resumo: "Informa o regime tributário da empresa, usado na análise dos tributos da proposta.",
+    abertura: "padrao",
+    corpo: "sob as penas da lei, que é optante pelo seguinte regime tributário:\n{{OPCOES}}",
+    opcoes: ["Simples Nacional (inclusive MEI)", "Lucro Presumido", "Lucro Real"],
+  },
+  {
+    id: "programa-integridade",
+    titulo: "Declaração sobre programa de integridade",
+    categoria: "porte",
+    fundamento: "Lei 14.133/2021, art. 25, § 4º",
+    resumo: "Exigida em contratações de grande vulto: a empresa tem ou vai implantar um programa de integridade.",
+    abertura: "padrao",
+    corpo: "que:\n{{OPCOES}}",
+    opcoes: [
+      "possui programa de integridade, nos termos do art. 25, § 4º, da Lei nº 14.133/2021 e da regulamentação aplicável;",
+      "implantará programa de integridade no prazo de 6 (seis) meses, contado da celebração do contrato, nos termos do art. 25, § 4º, da Lei nº 14.133/2021.",
+    ],
+  },
+
+  /* ------------------------------------------------ representação */
+  {
+    id: "credenciamento",
+    titulo: "Carta de credenciamento",
+    categoria: "representacao",
+    fundamento: "Modelo usual dos editais",
+    resumo:
+      "Autoriza o credenciado a representar a empresa na sessão. Assinada pelo representante legal; o edital pode pedir firma reconhecida.",
+    abertura: "nenhuma",
+    assinante: "representante",
+    corpo:
+      "A empresa **{{EMPRESA_RAZAO_SOCIAL}}**, inscrita no CNPJ sob o nº {{EMPRESA_CNPJ}}, com sede em {{EMPRESA_ENDERECO}}, {{EMPRESA_CIDADE}}/{{EMPRESA_UF}}, neste ato representada por {{REPRESENTANTE_NOME}}, inscrito(a) no CPF sob o nº {{REPRESENTANTE_CPF}}, na qualidade de {{REPRESENTANTE_CARGO}}, **CREDENCIA** {{CREDENCIADO_NOME}}, portador(a) do RG nº {{CREDENCIADO_RG}} e inscrito(a) no CPF sob o nº {{CREDENCIADO_CPF}}, {{PARA_REPRESENTAR}}podendo praticar todos os atos necessários ao certame, inclusive formular propostas e lances, negociar preços, manifestar a intenção de recorrer, interpor e desistir de recursos, assinar atas e demais documentos, e praticar os demais atos pertinentes.",
+  },
+];
+
+export const MODELOS_POR_ID: Record<string, Modelo> = Object.fromEntries(MODELOS.map((m) => [m.id, m]));
+
+export const IDS_MAIS_PEDIDAS = MODELOS.filter((m) => m.maisPedida).map((m) => m.id);

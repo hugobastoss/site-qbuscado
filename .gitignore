@@ -42,3 +42,6 @@ next-env.d.ts
 
 # gerado automaticamente pelo `next dev` para orientar assistentes de IA
 AGENTS.md
+
+# Programa de desktop original do gerador de declarações (referência local, não vai para o site)
+/função_gerar_declarações/

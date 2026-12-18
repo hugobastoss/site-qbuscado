@@ -17,6 +17,7 @@ import { artigo as pequenasEmpresas } from "./me-epp-e-mei-em-licitacoes";
 import { artigo as dadosCnpj } from "./como-ler-os-dados-de-um-cnpj";
 import { artigo as contratos } from "./contratos-prazos-aditivos-e-reajuste";
 import { artigo as novaLei } from "./nova-lei-de-licitacoes";
+import { artigo as declaracoes } from "./declaracoes-para-licitacao";
 
 export type { Artigo } from "./tipos";
 
@@ -32,6 +33,7 @@ export const ARTIGOS: Artigo[] = [
   pregaoEletronico,
   dispensa,
   certidoes,
+  declaracoes,
   pequenasEmpresas,
   ataRegistroPreco,
   contratos,

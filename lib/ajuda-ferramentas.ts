@@ -4,6 +4,8 @@
  * documentação técnica dos campos (ver docs/APIS.md e docs/CAMPOS-ORGAO.md
  * pra isso).
  */
+import { MODELOS } from "@/lib/declaracoes/modelos";
+
 export interface AjudaFerramenta {
   /** O que a pessoa informa pra fazer a busca. */
   busca: string;
@@ -30,6 +32,15 @@ export const AJUDA_FERRAMENTAS: Record<string, AjudaFerramenta> = {
       "Vigência e possibilidade de adesão (\"carona\") por outros órgãos",
     ],
     fonte: "PNCP",
+  },
+  "/declaracoes": {
+    busca: "CNPJ da empresa (para preencher o cadastro), quem assina e, se quiser, os dados da licitação.",
+    retorna: [
+      `${MODELOS.length} modelos de declaração da Lei 14.133/2021, da LC 123/2006 e da Constituição, com a base legal de cada um`,
+      "Texto preenchido com os dados da empresa, do representante e do edital, com prévia e edição antes de baixar",
+      "Arquivo Word (.docx) e versão para imprimir ou salvar em PDF, com papel timbrado opcional",
+    ],
+    fonte: "Cadastro da Receita Federal (só para preencher a empresa). O texto é montado no seu navegador",
   },
   "/empenhos-am": {
     busca: "CNPJ do fornecedor.",

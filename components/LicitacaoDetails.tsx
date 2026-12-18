@@ -1,4 +1,5 @@
-import { ExternalLink, FileSearch } from "lucide-react";
+import Link from "next/link";
+import { ExternalLink, FileSearch, FileSignature } from "lucide-react";
 import { BotaoCopiar } from "@/components/ui/BotaoCopiar";
 import { Button } from "@/components/ui/Button";
 import { PortalBadge } from "@/components/PortalBadge";
@@ -23,6 +24,18 @@ export function Campo({ rotulo, valor }: { rotulo: string; valor: React.ReactNod
       <dd className="mt-1 text-sm text-ink-900 dark:text-ink-50">{valor}</dd>
     </div>
   );
+}
+
+/** Link para o gerador de declarações com órgão, modalidade, número e objeto já preenchidos. */
+function linkDeclaracoes(item: Licitacao): string {
+  const params = new URLSearchParams();
+  if (item.orgao) params.set("orgao", item.orgao);
+  if (item.modalidade) params.set("modalidade", item.modalidade);
+  if (item.numeroLicitacao) params.set("numero", item.numeroLicitacao);
+  // Objetos longos deixariam a URL enorme; o formulário aceita até 1.500 caracteres.
+  if (item.objeto) params.set("objeto", objetoEmMaiusculas(item.objeto).slice(0, 1500));
+  const consulta = params.toString();
+  return consulta ? `/declaracoes?${consulta}` : "/declaracoes";
 }
 
 export function LicitacaoDetails({ item }: { item: Licitacao }) {
@@ -94,6 +107,14 @@ export function LicitacaoDetails({ item }: { item: Licitacao }) {
           Abrir no portal de origem
         </Button>
       </div>
+
+      <Link
+        href={linkDeclaracoes(item)}
+        className="-mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-linha bg-primary-500 px-4 text-sm font-semibold text-ink-950 shadow-nb transition duration-100 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-nb-press active:translate-x-[3px] active:translate-y-[3px] active:shadow-none sm:h-10"
+      >
+        <FileSignature className="h-4 w-4" aria-hidden />
+        Gerar declarações para esta licitação
+      </Link>
     </div>
   );
 }

@@ -61,6 +61,49 @@ export const GUIAS_FERRAMENTAS: Record<string, GuiaFerramenta> = {
     ],
   },
 
+  "/declaracoes": {
+    titulo: "Como gerar as declarações de uma licitação",
+    introducao: [
+      "Quase todo edital pede um conjunto de declarações assinadas pela empresa: que ela cumpre os requisitos de habilitação, que não emprega menor, que cumpre a reserva de cargos para pessoa com deficiência, que a proposta cobre os custos trabalhistas, que se enquadra como ME ou EPP, entre outras. Muitas delas são exigidas pela própria Lei nº 14.133/2021, como as do art. 63 e a do art. 68, VI.",
+      "Este gerador monta essas declarações com os dados da sua empresa e da licitação, no padrão que os editais costumam usar, e entrega tudo num único arquivo, uma declaração por página. Você confere a prévia, ajusta o texto se precisar e baixa em Word ou PDF.",
+    ],
+    passos: [
+      "Digite o CNPJ e clique em \"Buscar dados\" para preencher razão social, endereço e porte com o cadastro da Receita.",
+      "Informe o representante legal que vai assinar. Se alguém for à sessão em nome da empresa, adicione o credenciado.",
+      "Se quiser, preencha órgão, modalidade e número da licitação. Na busca de licitações do QBuscado, o botão \"Gerar declarações\" já traz esses dados.",
+      "Marque as declarações que o edital pede e confira a prévia de cada uma.",
+      "Clique em \"Baixar Word\" ou em \"Imprimir ou PDF\" e assine.",
+    ],
+    dicas: [
+      "Leia a lista de declarações do edital antes de marcar. Ela costuma estar na seção de habilitação ou nos anexos, e alguns editais trazem modelo próprio: nesse caso, use o texto deles.",
+      "Em pregões eletrônicos, várias declarações são feitas no próprio sistema de compras, marcando opções na hora de cadastrar a proposta. Confira o que ainda precisa ser enviado em arquivo.",
+      "A declaração de ME/EPP só deve ser marcada por quem tem esse porte e não ultrapassou, no ano, o limite de contratos com o poder público previsto no art. 4º, § 2º, da Lei nº 14.133/2021.",
+    ],
+    perguntas: [
+      {
+        pergunta: "Os dados que eu digito ficam salvos no QBuscado?",
+        resposta:
+          "Não. As declarações são montadas no seu navegador e nada do que você digita é enviado ao QBuscado. Se você marcar \"Lembrar os dados da empresa neste aparelho\", eles ficam guardados só neste navegador, e desmarcar a opção apaga tudo.",
+      },
+      {
+        pergunta: "Preciso assinar com certificado digital?",
+        resposta:
+          "Depende do edital. Muitos aceitam a declaração assinada à mão e digitalizada; outros pedem assinatura digital com certificado ICP-Brasil ou pelo gov.br. O arquivo em Word ou PDF serve para os dois casos.",
+      },
+      {
+        pergunta: "O que acontece se eu fizer uma declaração falsa?",
+        resposta:
+          "Apresentar declaração falsa é infração prevista no art. 155, VIII, da Lei nº 14.133/2021, que pode levar a multa, impedimento de licitar ou declaração de inidoneidade, além de poder ser crime. Por isso, confira cada texto antes de assinar.",
+      },
+      {
+        pergunta: "Quem deve assinar: o representante legal ou o credenciado?",
+        resposta:
+          "Em regra, quem tem poderes para representar a empresa: o sócio-administrador ou um procurador com poderes para isso. O credenciado é a pessoa que acompanha a sessão em nome da empresa, e a carta de credenciamento é assinada pelo representante legal.",
+      },
+      NAO_E_OFICIAL,
+    ],
+  },
+
   "/atas": {
     titulo: "Como encontrar atas de registro de preço",
     introducao: [
