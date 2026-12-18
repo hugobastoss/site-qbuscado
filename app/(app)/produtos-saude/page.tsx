@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { ProdutosSaudeClient } from "@/components/ProdutosSaudeClient";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function ProdutosSaudePage() {
-  return <ProdutosSaudeClient />;
+  return (
+    <>
+      <ProdutosSaudeClient />
+      <GuiaFerramenta caminho="/produtos-saude" />
+    </>
+  );
 }

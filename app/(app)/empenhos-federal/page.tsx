@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { EmpenhosFederaisClient } from "@/components/EmpenhosFederaisClient";
 
 export const metadata: Metadata = {
@@ -9,8 +10,11 @@ export const metadata: Metadata = {
 
 export default function EmpenhosFederalPage() {
   return (
-    <Suspense fallback={null}>
-      <EmpenhosFederaisClient />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <EmpenhosFederaisClient />
+      </Suspense>
+      <GuiaFerramenta caminho="/empenhos-federal" />
+    </>
   );
 }

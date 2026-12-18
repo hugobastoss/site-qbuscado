@@ -95,7 +95,7 @@ export const AJUDA_FERRAMENTAS: Record<string, AjudaFerramenta> = {
     fonte: "CNJ (DataJud)",
   },
   "/sancoes": {
-    busca: "CNPJ ou CPF.",
+    busca: "CNPJ. Para pessoa física, use a consulta de CPF.",
     retorna: [
       "Sanções no CEIS e no CNEP",
       "Abrangência (onde o impedimento vale) e fundamentação legal",

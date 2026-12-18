@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { EmpenhosAmClient } from "@/components/EmpenhosAmClient";
 
 export const metadata: Metadata = {
@@ -10,8 +11,11 @@ export const metadata: Metadata = {
 
 export default function EmpenhosAmPage() {
   return (
-    <Suspense fallback={null}>
-      <EmpenhosAmClient />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <EmpenhosAmClient />
+      </Suspense>
+      <GuiaFerramenta caminho="/empenhos-am" />
+    </>
   );
 }

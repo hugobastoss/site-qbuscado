@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { CpfClient } from "@/components/CpfClient";
 
 export const metadata: Metadata = {
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function CpfPage() {
-  return <CpfClient />;
+  return (
+    <>
+      <CpfClient />
+      <GuiaFerramenta caminho="/cpf" />
+    </>
+  );
 }

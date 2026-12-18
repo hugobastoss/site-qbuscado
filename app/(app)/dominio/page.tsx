@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { DominioClient } from "@/components/DominioClient";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function DominioPage() {
-  return <DominioClient />;
+  return (
+    <>
+      <DominioClient />
+      <GuiaFerramenta caminho="/dominio" />
+    </>
+  );
 }

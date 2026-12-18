@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { DashboardClient } from "@/components/DashboardClient";
 
 export const metadata: Metadata = {
@@ -10,8 +11,11 @@ export const metadata: Metadata = {
 
 export default function LicitacoesPage() {
   return (
-    <Suspense fallback={null}>
-      <DashboardClient />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <DashboardClient />
+      </Suspense>
+      <GuiaFerramenta caminho="/licitacoes" />
+    </>
   );
 }

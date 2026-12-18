@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { ProcessoJudicialClient } from "@/components/ProcessoJudicialClient";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function ProcessosPage() {
-  return <ProcessoJudicialClient />;
+  return (
+    <>
+      <ProcessoJudicialClient />
+      <GuiaFerramenta caminho="/processos" />
+    </>
+  );
 }

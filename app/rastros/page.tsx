@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { SinapseClient } from "@/components/SinapseClient";
 
 export const metadata: Metadata = {
@@ -10,8 +11,11 @@ export const metadata: Metadata = {
 
 export default function RastrosPage() {
   return (
-    <Suspense fallback={null}>
-      <SinapseClient />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <SinapseClient />
+      </Suspense>
+      <GuiaFerramenta caminho="/rastros" />
+    </>
   );
 }

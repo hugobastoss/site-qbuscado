@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { CepClient } from "@/components/CepClient";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function CepPage() {
-  return <CepClient />;
+  return (
+    <>
+      <CepClient />
+      <GuiaFerramenta caminho="/cep" />
+    </>
+  );
 }

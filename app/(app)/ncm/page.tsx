@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { NcmClient } from "@/components/NcmClient";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function NcmPage() {
-  return <NcmClient />;
+  return (
+    <>
+      <NcmClient />
+      <GuiaFerramenta caminho="/ncm" />
+    </>
+  );
 }

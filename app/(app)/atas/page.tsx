@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { AtasClient } from "@/components/AtasClient";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function AtasPage() {
-  return <AtasClient />;
+  return (
+    <>
+      <AtasClient />
+      <GuiaFerramenta caminho="/atas" />
+    </>
+  );
 }
