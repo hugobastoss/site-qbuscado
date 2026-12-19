@@ -122,6 +122,27 @@ export async function gerarWord(
           }),
       ),
     );
+    if (d.segundaAssinatura) {
+      const { titulo, linhas } = d.segundaAssinatura;
+      filhos.push(
+        new Paragraph({ spacing: { before: 480, after: 800 }, keepNext: true, children: [new TextRun(titulo)] }),
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          keepNext: true,
+          spacing: { after: 40 },
+          children: [new TextRun(LINHA_DA_ASSINATURA)],
+        }),
+        ...linhas.map(
+          (linha, i) =>
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              keepNext: i < linhas.length - 1,
+              spacing: { after: 0 },
+              children: [new TextRun({ text: linha, bold: i === 0 })],
+            }),
+        ),
+      );
+    }
 
     // Cada seção ganha cabeçalho e rodapé próprios: o Word não compartilha um entre seções.
     const cabecalho = cabecalhoDaPagina();

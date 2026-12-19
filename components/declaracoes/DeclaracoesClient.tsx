@@ -750,17 +750,33 @@ export function DeclaracoesClient() {
 
                     {modelo.campos && (
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                        {modelo.campos.map((campo) => (
-                          <Input
-                            key={campo.id}
-                            label={campo.rotulo}
-                            placeholder={campo.placeholder}
-                            value={ajuste.campos?.[campo.id] ?? ""}
-                            onChange={(e) =>
-                              atualizarAjuste(d.id, { campos: { ...ajuste.campos, [campo.id]: e.target.value } })
-                            }
-                          />
-                        ))}
+                        {modelo.campos.map((campo) =>
+                          campo.tipo === "caixa" ? (
+                            <label key={campo.id} className="flex items-start gap-2 text-sm text-ink-800 dark:text-ink-100 sm:col-span-2">
+                              <input
+                                type="checkbox"
+                                className="mt-0.5 h-4 w-4 shrink-0"
+                                checked={ajuste.campos?.[campo.id] === "sim"}
+                                onChange={(e) =>
+                                  atualizarAjuste(d.id, {
+                                    campos: { ...ajuste.campos, [campo.id]: e.target.checked ? "sim" : "" },
+                                  })
+                                }
+                              />
+                              {campo.rotulo}
+                            </label>
+                          ) : (
+                            <Input
+                              key={campo.id}
+                              label={campo.rotulo}
+                              placeholder={campo.placeholder}
+                              value={ajuste.campos?.[campo.id] ?? ""}
+                              onChange={(e) =>
+                                atualizarAjuste(d.id, { campos: { ...ajuste.campos, [campo.id]: e.target.value } })
+                              }
+                            />
+                          ),
+                        )}
                       </div>
                     )}
 

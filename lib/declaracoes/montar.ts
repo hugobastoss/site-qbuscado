@@ -219,14 +219,17 @@ export function montarDeclaracao(
   ajustes: AjustesDeclaracao = {},
 ): DeclaracaoMontada {
   const assinante = modelo.assinante ?? emissao.assinante;
-  // Campos opcionais viram texto pronto (com ou sem o valor) em vez de lacuna.
-  const campos = { ...ajustes.campos };
-  for (const campo of modelo.campos ?? []) {
-    if (!campo.opcional) continue;
-    const valor = (campos[campo.id] ?? "").trim();
-    campos[campo.id] = valor ? campo.opcional.preenchido(valor, { o, de, em, por }) : campo.opcional.vazio;
-  }
-  const contexto = montarContexto(empresa, licitacao, assinante, campos);
+  // Campos opcionais viram texto pronto (com ou sem o valor) antes do preenchimento, então
+  // nunca viram lacuna nem pendência; o texto pronto pode até ser vazio.
+  const textosOpcionais: [string, string][] = (modelo.campos ?? []).flatMap((campo) => {
+    if (!campo.opcional) return [];
+    const valor = (ajustes.campos?.[campo.id] ?? "").trim();
+    const texto = valor ? campo.opcional.preenchido(valor, { o, de, em, por }) : campo.opcional.vazio;
+    return [[`{{CAMPO_${campo.id}}}`, texto]];
+  });
+  const semOpcionais = (texto: string) =>
+    textosOpcionais.reduce((acc, [token, valor]) => acc.split(token).join(valor), texto);
+  const contexto = montarContexto(empresa, licitacao, assinante, ajustes.campos ?? {});
   const quem = assinante === "credenciado" ? "do credenciado" : "do representante legal";
   const rotulos = {
     ...ROTULOS,
@@ -242,11 +245,11 @@ export function montarDeclaracao(
   const linhasOpcoes = (modelo.opcoes ?? [])
     .map((opcao, i) => {
       const conta = escolha === null || escolha === i;
-      return `${escolha === i ? "(X)" : "( )"} ${preencher(opcao, contexto, rotulos, conta ? pendencias : null)}`;
+      return `${escolha === i ? "(X)" : "( )"} ${preencher(semOpcionais(opcao), contexto, rotulos, conta ? pendencias : null)}`;
     })
     .join("\n");
 
-  let corpo = modelo.corpo.replace("{{OPCOES}}", linhasOpcoes);
+  let corpo = semOpcionais(modelo.corpo).replace("{{OPCOES}}", linhasOpcoes);
   corpo = preencher(corpo, contexto, rotulos, pendencias);
   if (modelo.abertura === "padrao") corpo = abertura(contexto, rotulos, pendencias, corpo);
 
@@ -284,6 +287,19 @@ export function montarDeclaracao(
     contexto.ASSINANTE_CARGO,
   ].filter(Boolean);
 
+  const extra = modelo.segundaAssinatura;
+  const segundaAssinatura =
+    extra && ajustes.campos?.[extra.campo] === "sim"
+      ? {
+          titulo: extra.titulo,
+          linhas: [
+            empresa.credenciado.nome.trim(),
+            empresa.credenciado.cpf.trim() && `CPF nº ${empresa.credenciado.cpf.trim()}`,
+            extra.papel,
+          ].filter(Boolean),
+        }
+      : null;
+
   return {
     id: modelo.id,
     titulo: modelo.titulo,
@@ -293,6 +309,7 @@ export function montarDeclaracao(
     corpoTexto,
     localData,
     assinatura,
+    segundaAssinatura,
     pendencias: [...pendencias],
   };
 }

@@ -34,6 +34,8 @@ export interface CampoModelo {
   id: string;
   rotulo: string;
   placeholder?: string;
+  /** "caixa" vira uma caixa de marcar (valor "sim" ou vazio) e não entra no texto. */
+  tipo?: "texto" | "caixa";
   /**
    * Campo opcional: em vez de lacuna, o token vira `vazio` quando o campo fica em branco
    * e `preenchido(valor)` quando tem conteúdo. Não gera pendência. `artigos` dá o artigo
@@ -77,6 +79,8 @@ export interface Modelo {
   rotulos?: Record<string, string>;
   /** Não leva o cabeçalho com órgão, referência e objeto da licitação (documento que vale para várias). */
   semReferencia?: boolean;
+  /** Assinatura do credenciado/procurador abaixo da da empresa, quando a caixa `campo` estiver marcada. */
+  segundaAssinatura?: { campo: string; titulo: string; papel: string };
 }
 
 export const MODELOS: Modelo[] = [
@@ -492,9 +496,15 @@ export const MODELOS: Modelo[] = [
     assinante: "representante",
     semReferencia: true,
     corpo:
-      "Pelo presente instrumento particular de procuração, a empresa **{{EMPRESA_RAZAO_SOCIAL}}**, inscrita no CNPJ sob o nº {{EMPRESA_CNPJ}}, com sede em {{EMPRESA_ENDERECO}}, {{EMPRESA_CIDADE}}/{{EMPRESA_UF}}, neste ato representada por {{REPRESENTANTE_NOME}}, inscrito(a) no CPF sob o nº {{REPRESENTANTE_CPF}}, na qualidade de {{REPRESENTANTE_CARGO}}, nomeia e constitui seu(sua) bastante procurador(a) {{CREDENCIADO_NOME}}, portador(a) do RG nº {{CREDENCIADO_RG}} e inscrito(a) no CPF sob o nº {{CREDENCIADO_CPF}}, a quem confere poderes para representá-la {{CAMPO_orgao}}, em licitações, contratações diretas e procedimentos auxiliares, podendo retirar editais, apresentar documentos de habilitação e propostas, formular lances, negociar preços, prestar esclarecimentos, assinar declarações e atas, manifestar a intenção de recorrer, interpor e desistir de recursos, assinar atas de registro de preços, contratos, termos aditivos e demais instrumentos decorrentes, receber notificações e intimações e praticar todos os demais atos necessários ao fiel cumprimento deste mandato.\n" +
+      "Pelo presente instrumento particular de procuração, a empresa **{{EMPRESA_RAZAO_SOCIAL}}**, inscrita no CNPJ sob o nº {{EMPRESA_CNPJ}}, com sede em {{EMPRESA_ENDERECO}}, {{EMPRESA_CIDADE}}/{{EMPRESA_UF}}, neste ato representada por {{REPRESENTANTE_NOME}}, inscrito(a) no CPF sob o nº {{REPRESENTANTE_CPF}}, na qualidade de {{REPRESENTANTE_CARGO}}, nomeia e constitui seu(sua) bastante procurador(a) {{CREDENCIADO_NOME}}{{CAMPO_qualificacao}}, portador(a) do RG nº {{CREDENCIADO_RG}} e inscrito(a) no CPF sob o nº {{CREDENCIADO_CPF}}, a quem confere poderes para representá-la {{CAMPO_orgao}}, em licitações, contratações diretas e procedimentos auxiliares, podendo retirar editais, apresentar documentos de habilitação e propostas, formular lances, negociar preços, prestar esclarecimentos, assinar declarações e atas, manifestar a intenção de recorrer, interpor e desistir de recursos, assinar atas de registro de preços, contratos, termos aditivos e demais instrumentos decorrentes, receber notificações e intimações e praticar todos os demais atos necessários ao fiel cumprimento deste mandato.\n" +
       "Esta procuração é válida {{CAMPO_validade}}.",
     campos: [
+      {
+        id: "qualificacao",
+        rotulo: "Qualificação do procurador (opcional)",
+        placeholder: "Ex.: brasileiro, casado, administrador, residente na Rua X, nº 10, Manaus/AM",
+        opcional: { vazio: "", preenchido: (valor) => `, ${valor.replace(/[\s,;.]+$/, "")}` },
+      },
       {
         id: "orgao",
         rotulo: "Limitar a um órgão (opcional)",
@@ -514,7 +524,9 @@ export const MODELOS: Modelo[] = [
           preenchido: (valor) => `até ${valor}`,
         },
       },
+      { id: "aceite", rotulo: "Incluir assinatura do procurador (ciente e de acordo)", tipo: "caixa" },
     ],
+    segundaAssinatura: { campo: "aceite", titulo: "Ciente e de acordo:", papel: "Outorgado(a)" },
     rotulos: {
       CREDENCIADO_NOME: "Nome do procurador",
       CREDENCIADO_CPF: "CPF do procurador",

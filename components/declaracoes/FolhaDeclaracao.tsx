@@ -69,6 +69,20 @@ export function FolhaDeclaracao({ declaracao: d, logo, rodape }: FolhaDeclaracao
         ))}
       </div>
 
+      {d.segundaAssinatura && (
+        <>
+          <p className="mb-10 mt-8">{d.segundaAssinatura.titulo}</p>
+          <div className="text-center">
+            <span className="mx-auto mb-1 block w-56 max-w-full border-t border-black" aria-hidden />
+            {d.segundaAssinatura.linhas.map((linha, i) => (
+              <p key={i} className={i === 0 ? "font-bold" : undefined}>
+                {linha}
+              </p>
+            ))}
+          </div>
+        </>
+      )}
+
       {rodape.length > 0 && (
         <div className="mt-8 border-t border-neutral-200 pt-2 text-center text-[10px] leading-snug text-neutral-500">
           {rodape.map((linha, i) => (

@@ -95,6 +95,8 @@ export interface DeclaracaoMontada {
   corpoTexto: string;
   localData: string;
   assinatura: string[];
+  /** Assinatura extra (ex.: procurador "ciente e de acordo"), ou null. */
+  segundaAssinatura: { titulo: string; linhas: string[] } | null;
   /** Campos que ficaram em branco nesta declaração. */
   pendencias: string[];
 }

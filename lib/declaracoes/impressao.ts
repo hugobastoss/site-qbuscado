@@ -23,9 +23,12 @@ function declaracaoEmHtml(d: DeclaracaoMontada): string {
   const cabecalho = d.cabecalho.map((p) => `<p class="ref">${html(p)}</p>`).join("");
   const objeto = d.objeto ? `<p class="objeto">${html(d.objeto)}</p>` : "";
   const corpo = d.corpo.map((p) => `<p class="${p.tipo}">${html(p)}</p>`).join("");
-  const assinatura = d.assinatura
-    .map((linha, i) => (i === 0 ? `<strong>${escapar(linha)}</strong>` : escapar(linha)))
-    .join("<br>");
+  const linhas = (lista: string[]) =>
+    lista.map((linha, i) => (i === 0 ? `<strong>${escapar(linha)}</strong>` : escapar(linha))).join("<br>");
+  const assinatura = linhas(d.assinatura);
+  const segunda = d.segundaAssinatura
+    ? `<div class="fecho segunda"><p class="local">${escapar(d.segundaAssinatura.titulo)}</p><div class="assinatura"><span class="linha"></span>${linhas(d.segundaAssinatura.linhas)}</div></div>`
+    : "";
   return `
 <table class="folha"><thead><tr><td><div class="espaco-topo"></div></td></tr></thead>
 <tbody><tr><td>
@@ -37,6 +40,7 @@ function declaracaoEmHtml(d: DeclaracaoMontada): string {
     <p class="local">${escapar(d.localData)}</p>
     <div class="assinatura"><span class="linha"></span>${assinatura}</div>
   </div>
+  ${segunda}
 </td></tr></tbody>
 <tfoot><tr><td><div class="espaco-rodape"></div></td></tr></tfoot></table>`;
 }
@@ -86,6 +90,7 @@ export function montarHtmlDeImpressao(
   p.item { margin: 0 0 4pt 1cm; text-align: justify; line-height: 1.3; }
   .fecho { break-inside: avoid; }
   .local { margin: 18pt 0 40pt; }
+  .segunda { margin-top: 12pt; }
   .assinatura { text-align: center; line-height: 1.3; }
   .assinatura .linha { display: block; width: 9cm; margin: 0 auto 4pt; border-top: 1px solid #000; }
   @media screen {
