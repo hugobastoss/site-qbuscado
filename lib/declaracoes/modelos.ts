@@ -44,6 +44,8 @@ export interface Modelo {
   fundamento: string;
   /** Para que serve, em uma frase. */
   resumo: string;
+  /** Outras palavras que alguém pode digitar na busca (sinônimos, siglas). */
+  termos?: string[];
   /** Entra no atalho "Mais pedidas". */
   maisPedida?: boolean;
   /** "padrao" = começa com a qualificação da empresa + DECLARA; "nenhuma" = o corpo é o texto inteiro. */
@@ -85,6 +87,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "sem-sancao",
+    termos: ["ceis","cnep","inidoneidade","sanção","suspensa","impedimento"],
     titulo: "Declaração de que não está impedida de licitar nem foi declarada inidônea",
     categoria: "habilitacao",
     fundamento: "Lei 14.133/2021, art. 14, III, e art. 156, III e IV",
@@ -105,6 +108,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "nepotismo",
+    termos: ["parentes","parentesco","familiares"],
     titulo: "Declaração de não contratação de parentes (vedação ao nepotismo)",
     categoria: "habilitacao",
     fundamento: "Lei 14.133/2021, art. 48, parágrafo único",
@@ -125,6 +129,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "documentos-verdadeiros",
+    termos: ["autenticidade","veracidade","falsidade"],
     titulo: "Declaração de veracidade dos documentos e informações",
     categoria: "habilitacao",
     fundamento: "Lei 14.133/2021, art. 155, VIII; Código Penal, art. 299",
@@ -137,6 +142,7 @@ export const MODELOS: Modelo[] = [
   /* ------------------------------------------------ trabalhista */
   {
     id: "menor",
+    termos: ["trabalho infantil","menores","adolescente","aprendiz"],
     titulo: "Declaração de não emprego de menor",
     categoria: "trabalhista",
     fundamento: "Lei 14.133/2021, art. 68, VI; Constituição Federal, art. 7º, XXXIII",
@@ -148,6 +154,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "trabalho-degradante",
+    termos: ["trabalho escravo","trabalho forçado","análogo à escravidão"],
     titulo: "Declaração de não utilização de trabalho degradante ou forçado",
     categoria: "trabalhista",
     fundamento: "Constituição Federal, art. 1º, III e IV, e art. 5º, III",
@@ -159,6 +166,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "reserva-cargos",
+    termos: ["pcd","pessoa com deficiência","deficiente","cota","reabilitado"],
     titulo: "Declaração de cumprimento da reserva de cargos para pessoa com deficiência",
     categoria: "trabalhista",
     fundamento: "Lei 14.133/2021, art. 63, IV; Lei 8.213/1991, art. 93",
@@ -187,6 +195,7 @@ export const MODELOS: Modelo[] = [
   /* ------------------------------------------------ proposta */
   {
     id: "custos-trabalhistas",
+    termos: ["proposta econômica","encargos","direitos trabalhistas"],
     titulo: "Declaração de que a proposta compreende os custos trabalhistas",
     categoria: "proposta",
     fundamento: "Lei 14.133/2021, art. 63, § 1º",
@@ -198,6 +207,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "elaboracao-independente",
+    termos: ["conluio","combinação","cartel"],
     titulo: "Declaração de elaboração independente de proposta",
     categoria: "proposta",
     fundamento: "Modelo usual dos editais",
@@ -226,6 +236,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "vistoria",
+    termos: ["visita técnica","visita","condições locais"],
     titulo: "Declaração de vistoria ou de conhecimento das condições locais",
     categoria: "proposta",
     fundamento: "Lei 14.133/2021, art. 63, §§ 2º e 3º",
@@ -291,6 +302,7 @@ export const MODELOS: Modelo[] = [
   /* ------------------------------------------------ porte e tributário */
   {
     id: "me-epp",
+    termos: ["me","epp","mei","microempresa","pequeno porte","microempreendedor","simples","lc 123","tratamento diferenciado"],
     titulo: "Declaração de enquadramento como MEI, microempresa ou empresa de pequeno porte",
     categoria: "porte",
     fundamento: "Lei Complementar 123/2006, art. 3º; Lei 14.133/2021, art. 4º, § 2º",
@@ -318,6 +330,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "programa-integridade",
+    termos: ["compliance","grande vulto"],
     titulo: "Declaração sobre programa de integridade",
     categoria: "porte",
     fundamento: "Lei 14.133/2021, art. 25, § 4º",
@@ -333,6 +346,7 @@ export const MODELOS: Modelo[] = [
   /* ------------------------------------------------ representação */
   {
     id: "credenciamento",
+    termos: ["procuração","credenciado","representante","sessão"],
     titulo: "Carta de credenciamento",
     categoria: "representacao",
     fundamento: "Modelo usual dos editais",
@@ -348,3 +362,33 @@ export const MODELOS: Modelo[] = [
 export const MODELOS_POR_ID: Record<string, Modelo> = Object.fromEntries(MODELOS.map((m) => [m.id, m]));
 
 export const IDS_MAIS_PEDIDAS = MODELOS.filter((m) => m.maisPedida).map((m) => m.id);
+
+/** Minúsculas, sem acento e sem pontuação: "Art. 63, § 1º" -> "art 63 1o". */
+function normalizarBusca(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/º/g, "o")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+const PALAVRAS_DE_BUSCA: Record<string, string[]> = Object.fromEntries(
+  MODELOS.map((m) => [m.id, normalizarBusca([m.titulo, m.resumo, m.fundamento, ...(m.termos ?? []), ...(m.opcoes ?? [])].join(" ")).split(" ")]),
+);
+
+/** Termo curto ("ME", "63") só vale como palavra inteira; os longos valem pelo começo ("habilit"). */
+function casa(termo: string, palavras: string[]): boolean {
+  return termo.length <= 3 ? palavras.includes(termo) : palavras.some((p) => p.startsWith(termo));
+}
+
+/**
+ * Filtra os modelos pelo que a pessoa digitou: todas as palavras precisam
+ * aparecer no título, no resumo, na base legal ou nos termos do modelo.
+ */
+export function buscarModelos(consulta: string): Modelo[] {
+  const palavras = normalizarBusca(consulta).split(" ").filter(Boolean);
+  if (palavras.length === 0) return MODELOS;
+  return MODELOS.filter((m) => palavras.every((p) => casa(p, PALAVRAS_DE_BUSCA[m.id])));
+}

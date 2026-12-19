@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { FolhaDeclaracao } from "@/components/declaracoes/FolhaDeclaracao";
+import { GavetaDownload } from "@/components/declaracoes/GavetaDownload";
 import { buscarEmpresa } from "@/lib/api-cnpj";
 import { cn } from "@/lib/cn";
 import { mascararCnpj, mascararCpf } from "@/lib/formatters";
@@ -36,7 +37,7 @@ import {
   salvarDados,
 } from "@/lib/declaracoes/dados";
 import { abrirParaImprimir, montarHtmlDeImpressao } from "@/lib/declaracoes/impressao";
-import { CATEGORIAS, IDS_MAIS_PEDIDAS, MODELOS, MODELOS_POR_ID } from "@/lib/declaracoes/modelos";
+import { CATEGORIAS, IDS_MAIS_PEDIDAS, MODELOS, MODELOS_POR_ID, buscarModelos } from "@/lib/declaracoes/modelos";
 import type { Modelo } from "@/lib/declaracoes/modelos";
 import {
   linhasDoRodape,
@@ -171,6 +172,8 @@ export function DeclaracoesClient() {
   const [selecionadas, setSelecionadas] = useState<string[]>(IDS_MAIS_PEDIDAS);
   const [ajustes, setAjustes] = useState<Record<string, AjustesDeclaracao>>({});
   const [editando, setEditando] = useState<string | null>(null);
+  const [busca, setBusca] = useState("");
+  const encontrados = useMemo(() => new Set(buscarModelos(busca).map((m) => m.id)), [busca]);
 
   const [cnpjBusca, setCnpjBusca] = useState(salvo?.empresa.cnpj ?? "");
   const [statusBusca, setStatusBusca] = useState<"idle" | "carregando" | "ok" | "erro">("idle");
@@ -179,6 +182,7 @@ export function DeclaracoesClient() {
   const abortRef = useRef<AbortController | null>(null);
 
   const [gerando, setGerando] = useState<string | null>(null);
+  const [gavetaAberta, setGavetaAberta] = useState(false);
   const [erroLogo, setErroLogo] = useState<string>();
 
   // Só grava no aparelho quando a pessoa pede; desmarcar apaga.
@@ -296,7 +300,7 @@ export function DeclaracoesClient() {
   const totalSelecionadas = montadas.length;
 
   return (
-    <div className="flex flex-col gap-6 px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-8 xl:pb-8">
+    <div className="flex flex-col gap-6 px-4 pb-24 pt-6 sm:px-6 lg:py-8 lg:pl-8 lg:pr-16">
       <div className="flex items-start gap-3 rounded-[14px] border-2 border-linha bg-brand-cyan p-4 text-ink-950 shadow-card sm:p-5">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
         <p className="text-sm">
@@ -305,6 +309,7 @@ export function DeclaracoesClient() {
         </p>
       </div>
 
+      {/* Formulário | prévia no computador; uma coluna abaixo de xl. O download fica na gaveta lateral. */}
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* ------------------------------------------------ formulário */}
         <div className="flex min-w-0 flex-col gap-6">
@@ -539,14 +544,52 @@ export function DeclaracoesClient() {
               </Button>
             </div>
 
+            <div className="mt-4">
+              <Input
+                enterKeyHint="search"
+                label="Buscar declaração"
+                hideLabel
+                placeholder="Buscar pelo nome, assunto ou artigo (ex.: menor, vistoria, art. 63)"
+                leftIcon={<Search className="h-4 w-4" aria-hidden />}
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                onClear={() => setBusca("")}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setBusca("");
+                }}
+                autoComplete="off"
+              />
+              <p className="mt-1.5 text-xs text-ink-500 dark:text-ink-400" aria-live="polite">
+                {busca.trim()
+                  ? encontrados.size === 0
+                    ? "Nenhuma declaração encontrada."
+                    : `${encontrados.size} de ${MODELOS.length} declarações. As marcadas continuam marcadas mesmo fora da busca.`
+                  : `${MODELOS.length} declarações, em ${CATEGORIAS.length} grupos.`}
+              </p>
+            </div>
+
+            {busca.trim() && encontrados.size === 0 && (
+              <div className="mt-4 rounded-xl border-2 border-dashed border-ink-300 p-4 text-sm text-ink-600 dark:border-ink-600 dark:text-ink-300">
+                <p>
+                  Nada com “{busca.trim()}”. Tente outra palavra, como “habilitação”, “ME”, “credenciamento” ou o número
+                  do artigo.
+                </p>
+                <Button className="mt-3" variant="secondary" size="sm" onClick={() => setBusca("")}>
+                  Ver todas
+                </Button>
+              </div>
+            )}
+
             <div className="mt-5 flex flex-col gap-6">
-              {CATEGORIAS.map((categoria) => (
+              {CATEGORIAS.filter((categoria) =>
+                MODELOS.some((m) => m.categoria === categoria.id && encontrados.has(m.id)),
+              ).map((categoria) => (
                 <fieldset key={categoria.id}>
                   <legend className="mb-2 text-xs font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400">
                     {categoria.titulo}
                   </legend>
                   <div className="flex flex-col gap-2">
-                    {MODELOS.filter((m) => m.categoria === categoria.id).map((modelo) => {
+                    {MODELOS.filter((m) => m.categoria === categoria.id && encontrados.has(m.id)).map((modelo) => {
                       const motivo = modelo.indisponivel?.(empresa) ?? null;
                       const marcado = selecionadas.includes(modelo.id) && !motivo;
                       return (
@@ -636,67 +679,9 @@ export function DeclaracoesClient() {
           </Etapa>
         </div>
 
-        {/* ------------------------------------------------ prévia e download */}
-        <div className="flex min-w-0 flex-col gap-4">
-          {/* Só o cartão de download acompanha a rolagem; as folhas rolam com a página. */}
-          <section aria-labelledby="titulo-gerar" className={cn(CLASSE_CARTAO, "xl:sticky xl:top-28 xl:z-10")}>
-            <h2 id="titulo-gerar" className="text-lg font-bold text-ink-900 dark:text-ink-50">
-              {totalSelecionadas === 0
-                ? "Nenhuma declaração marcada"
-                : totalSelecionadas === 1
-                  ? "1 declaração pronta"
-                  : `${totalSelecionadas} declarações prontas`}
-            </h2>
-            <p className="mt-1 text-sm text-ink-600 dark:text-ink-300">
-              Um único arquivo, com cada declaração numa página.
-            </p>
-
-            {pendencias.length > 0 && (
-              <div className="mt-4 rounded-xl border-2 border-warning-600 bg-warning-50 p-3 text-sm text-ink-900 dark:bg-ink-800 dark:text-ink-50">
-                <p className="flex items-center gap-1.5 font-semibold">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-warning-600" aria-hidden />
-                  Campos em branco
-                </p>
-                <p className="mt-1 text-xs text-ink-600 dark:text-ink-300">Eles saem como “__________” para preencher à mão.</p>
-                <ul className="mt-2 list-disc space-y-0.5 pl-5">
-                  {pendencias.map(([campo, vezes]) => (
-                    <li key={campo}>
-                      {campo}
-                      {vezes > 1 && <span className="text-ink-500 dark:text-ink-400"> ({vezes} declarações)</span>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-              <Button
-                fullWidth
-                disabled={totalSelecionadas === 0}
-                loading={gerando === "word"}
-                leftIcon={<FileDown className="h-4 w-4" aria-hidden />}
-                onClick={() => baixarWord()}
-              >
-                Baixar Word
-              </Button>
-              <Button
-                fullWidth
-                variant="secondary"
-                disabled={totalSelecionadas === 0}
-                leftIcon={<Printer className="h-4 w-4" aria-hidden />}
-                onClick={() => imprimir()}
-              >
-                Imprimir ou PDF
-              </Button>
-            </div>
-            <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">
-              Modelos de referência: se o edital trouxer modelo próprio, use o texto dele. Confira tudo antes de assinar:
-              declaração falsa é infração (Lei 14.133/2021, art. 155, VIII) e pode ser crime.
-            </p>
-          </section>
-
+        {/* ------------------------------------------------ prévia */}
           {montadas.length > 0 && (
-            <div className="flex flex-col gap-5">
+            <div className="flex min-w-0 flex-col gap-5">
               {montadas.map((d, i) => {
                 const modelo = MODELOS_POR_ID[d.id];
                 const ajuste = ajustesDe(modelo, ajustes, empresa);
@@ -817,15 +802,46 @@ export function DeclaracoesClient() {
               })}
             </div>
           )}
-        </div>
       </div>
 
-      {/* Abaixo de xl a prévia fica depois do formulário: os botões acompanham a tela, acima da barra de navegação. */}
-      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t-[3px] border-linha bg-white px-4 py-2.5 dark:bg-ink-900 lg:bottom-0 lg:left-60 lg:menu-recolhido-fora:left-16 xl:hidden">
+      <GavetaDownload
+        aberta={gavetaAberta}
+        onAlternar={setGavetaAberta}
+        total={totalSelecionadas}
+        pendencias={pendencias}
+        gerandoWord={gerando === "word"}
+        onWord={() => baixarWord()}
+        onPdf={() => imprimir()}
+      />
+
+      {/* No celular não há lingueta: a barra acima da navegação abre a gaveta e já baixa. */}
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t-[3px] border-linha bg-white px-4 py-2.5 dark:bg-ink-900 lg:hidden">
         <div className="mx-auto flex max-w-3xl items-center gap-2">
-          <p className="mr-auto text-sm font-semibold text-ink-900 dark:text-ink-50">
-            {totalSelecionadas} {totalSelecionadas === 1 ? "declaração" : "declarações"}
-          </p>
+          <button
+            type="button"
+            onClick={() => setGavetaAberta(!gavetaAberta)}
+            aria-expanded={gavetaAberta}
+            aria-controls="gaveta-download"
+            className="mr-auto flex min-w-0 items-center gap-2 rounded-lg py-1 pr-2 text-left text-sm font-semibold text-ink-900 dark:text-ink-50"
+          >
+            <span className="truncate">
+              {totalSelecionadas} {totalSelecionadas === 1 ? "declaração" : "declarações"}
+            </span>
+            {pendencias.length > 0 ? (
+              <span className="flex shrink-0 items-center gap-1 rounded-md border-2 border-linha bg-warning-100 px-1.5 text-xs font-bold text-ink-950">
+                <AlertTriangle className="h-3 w-3" aria-hidden />
+                {pendencias.length}
+                <span className="sr-only">{pendencias.length === 1 ? "campo em branco" : "campos em branco"}</span>
+              </span>
+            ) : (
+              totalSelecionadas > 0 && (
+                <span className="flex shrink-0 items-center rounded-md border-2 border-linha bg-success-100 px-1 text-ink-950">
+                  <Check className="h-3 w-3" aria-hidden />
+                  <span className="sr-only">nenhum campo em branco</span>
+                </span>
+              )
+            )}
+          </button>
           <Button
             size="sm"
             disabled={totalSelecionadas === 0}
