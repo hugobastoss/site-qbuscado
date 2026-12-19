@@ -84,6 +84,11 @@ function por(nome: string): string {
   return g === "f" ? "pela" : g === "m" ? "pelo" : "pelo(a)";
 }
 
+function o(nome: string): string {
+  const g = generoDoNome(nome);
+  return g === "f" ? "a" : g === "m" ? "o" : "o(a)";
+}
+
 function promovido(nome: string): string {
   return generoDoNome(nome) === "f" ? "promovida" : "promovido";
 }
@@ -219,7 +224,7 @@ export function montarDeclaracao(
   for (const campo of modelo.campos ?? []) {
     if (!campo.opcional) continue;
     const valor = (campos[campo.id] ?? "").trim();
-    campos[campo.id] = valor ? campo.opcional.preenchido(valor) : campo.opcional.vazio;
+    campos[campo.id] = valor ? campo.opcional.preenchido(valor, { o, de, em, por }) : campo.opcional.vazio;
   }
   const contexto = montarContexto(empresa, licitacao, assinante, campos);
   const quem = assinante === "credenciado" ? "do credenciado" : "do representante legal";
@@ -228,6 +233,7 @@ export function montarDeclaracao(
     ASSINANTE_NOME: `Nome ${quem}`,
     ASSINANTE_CPF: `CPF ${quem}`,
     ...Object.fromEntries((modelo.campos ?? []).map((c) => [`CAMPO_${c.id}`, c.rotulo])),
+    ...modelo.rotulos,
   };
   const pendencias = new Set<string>();
 
@@ -255,14 +261,14 @@ export function montarDeclaracao(
   const referencia = referenciaDaLicitacao(licitacao);
   const processo = licitacao.processo.trim();
   const cabecalho: Paragrafo[] = [];
-  if (orgao || referencia) {
+  if ((orgao || referencia) && !modelo.semReferencia) {
     cabecalho.push({ tipo: "texto", trechos: [{ texto: generoDoNome(orgao) === "m" ? "Ao" : "À", negrito: false }] });
     if (orgao) cabecalho.push({ tipo: "texto", trechos: [{ texto: orgao, negrito: true }] });
     const ref = [referencia && `Ref.: ${referencia}`, processo && `Processo nº ${processo}`].filter(Boolean).join(" – ");
     if (ref) cabecalho.push({ tipo: "texto", trechos: [{ texto: ref, negrito: true }] });
   }
   const objetoTexto = licitacao.objeto.trim().replace(/\s+/g, " ");
-  const objeto: Paragrafo | null = objetoTexto
+  const objeto: Paragrafo | null = objetoTexto && !modelo.semReferencia
     ? { tipo: "texto", trechos: [{ texto: "Objeto: ", negrito: true }, { texto: objetoTexto, negrito: false }] }
     : null;
 

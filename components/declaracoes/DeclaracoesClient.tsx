@@ -300,7 +300,7 @@ export function DeclaracoesClient() {
   const totalSelecionadas = montadas.length;
 
   return (
-    <div className="flex flex-col gap-6 px-4 pb-24 pt-6 sm:px-6 lg:py-8 lg:pl-8 lg:pr-16">
+    <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 lg:py-8 lg:pl-8 lg:pr-16">
       <div className="flex items-start gap-3 rounded-[14px] border-2 border-linha bg-brand-cyan p-4 text-ink-950 shadow-card sm:p-5">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
         <p className="text-sm">
@@ -380,7 +380,7 @@ export function DeclaracoesClient() {
             </div>
           </Etapa>
 
-          <Etapa numero={2} titulo="Quem assina" descricao="O representante legal assina as declarações. O credenciado é quem vai à sessão em nome da empresa.">
+          <Etapa numero={2} titulo="Quem assina" descricao="O representante legal assina as declarações. O credenciado ou procurador é quem age em nome da empresa na sessão.">
             {socios.length > 0 && (
               <div className="mb-5">
                 <p className={CLASSE_ROTULO}>Sócios no cadastro da Receita</p>
@@ -417,7 +417,7 @@ export function DeclaracoesClient() {
               {mostrarCredenciado ? (
                 <>
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-bold uppercase tracking-wide text-ink-600 dark:text-ink-300">Credenciado</h3>
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-ink-600 dark:text-ink-300">Credenciado ou procurador</h3>
                     <Button
                       variant="ghost"
                       size="sm"
@@ -442,7 +442,7 @@ export function DeclaracoesClient() {
                       label="Quem assina as declarações"
                       value={assinante}
                       onChange={(e) => setAssinante(e.target.value as Assinante)}
-                      hint="A carta de credenciamento é sempre do representante legal."
+                      hint="A carta de credenciamento e a procuração são sempre do representante legal."
                     >
                       <option value="representante">Representante legal</option>
                       <option value="credenciado">Credenciado</option>
@@ -451,7 +451,7 @@ export function DeclaracoesClient() {
                 </>
               ) : (
                 <Button variant="secondary" size="sm" leftIcon={<UserPlus className="h-4 w-4" aria-hidden />} onClick={() => setMostrarCredenciado(true)}>
-                  Adicionar credenciado
+                  Adicionar credenciado ou procurador
                 </Button>
               )}
             </div>

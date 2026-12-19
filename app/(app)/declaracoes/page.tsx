@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { EsqueletoFerramenta } from "@/components/EsqueletoFerramenta";
 import { GuiaFerramenta } from "@/components/GuiaFerramenta";
+import { CardSugestoes } from "@/components/declaracoes/CardSugestoes";
 import { DeclaracoesClient } from "@/components/declaracoes/DeclaracoesClient";
 
 export const metadata: Metadata = {
@@ -17,7 +18,10 @@ export default function DeclaracoesPage() {
       <Suspense fallback={<EsqueletoFerramenta />}>
         <DeclaracoesClient />
       </Suspense>
+      <CardSugestoes />
       <GuiaFerramenta caminho="/declaracoes" />
+      {/* Respiro no fim da página para a barra fixa de download do celular não cobrir o guia. */}
+      <div className="h-20 lg:hidden" aria-hidden />
     </>
   );
 }

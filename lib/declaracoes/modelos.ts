@@ -36,9 +36,18 @@ export interface CampoModelo {
   placeholder?: string;
   /**
    * Campo opcional: em vez de lacuna, o token vira `vazio` quando o campo fica em branco
-   * e `preenchido(valor)` quando tem conteúdo. Não gera pendência.
+   * e `preenchido(valor)` quando tem conteúdo. Não gera pendência. `artigos` dá o artigo
+   * certo para um nome ("a Prefeitura", "do Município").
    */
-  opcional?: { vazio: string; preenchido: (valor: string) => string };
+  opcional?: { vazio: string; preenchido: (valor: string, artigos: ArtigosDoNome) => string };
+}
+
+/** Artigos e contrações conforme o gênero do nome; "o(a)" quando não dá para saber. */
+export interface ArtigosDoNome {
+  o: (nome: string) => string;
+  de: (nome: string) => string;
+  em: (nome: string) => string;
+  por: (nome: string) => string;
 }
 
 export interface Modelo {
@@ -64,10 +73,46 @@ export interface Modelo {
   indisponivel?: (empresa: DadosEmpresa) => string | null;
   /** Força quem assina, independente da escolha geral. */
   assinante?: "representante";
+  /** Troca os rótulos dos avisos de campo em branco (ex.: "Nome do procurador"). */
+  rotulos?: Record<string, string>;
+  /** Não leva o cabeçalho com órgão, referência e objeto da licitação (documento que vale para várias). */
+  semReferencia?: boolean;
 }
 
 export const MODELOS: Modelo[] = [
   /* ------------------------------------------------ habilitação */
+  {
+    id: "unificada",
+    termos: ["unificada","consolidada","conjunta","única","declarações gerais","modelo único"],
+    titulo: "Declaração unificada",
+    categoria: "habilitacao",
+    fundamento: "Lei 14.133/2021, arts. 14, 63 e 68; LC 123/2006; Constituição Federal, arts. 1º, 5º e 7º",
+    resumo:
+      "Reúne numa só peça as declarações mais pedidas: habilitação, sanções, vínculo, menor, trabalho degradante, reserva de cargos, custos trabalhistas, proposta independente, edital e porte. Use quando o edital pedir declaração unificada.",
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, que:\n" +
+      "a) cumpre plenamente os requisitos de habilitação exigidos no edital e em seus anexos, respondendo pela veracidade das informações prestadas, na forma do art. 63, inciso I, da Lei nº 14.133/2021;\n" +
+      "b) até a presente data inexistem fatos impeditivos, inclusive supervenientes, à sua habilitação, ciente da obrigatoriedade de comunicar ocorrências posteriores à Administração;\n" +
+      "c) não cumpre sanção de impedimento de licitar e contratar nem foi declarada inidônea para licitar ou contratar com a Administração Pública, nos termos do art. 14, inciso III, da Lei nº 14.133/2021;\n" +
+      "d) não mantém vínculo de natureza técnica, comercial, econômica, financeira, trabalhista ou civil com dirigente do órgão ou entidade contratante ou com agente público que atue na licitação ou na fiscalização ou gestão do contrato, nem possui, em seu quadro societário ou de administração, cônjuge, companheiro ou parente até o terceiro grau dessas pessoas, nos termos do art. 14, inciso IV, da Lei nº 14.133/2021;\n" +
+      "e) não emprega menor de 18 (dezoito) anos em trabalho noturno, perigoso ou insalubre, nem menor de 16 (dezesseis) anos em qualquer trabalho, salvo na condição de aprendiz, a partir de 14 (quatorze) anos, nos termos do art. 7º, inciso XXXIII, da Constituição Federal e do art. 68, inciso VI, da Lei nº 14.133/2021;\n" +
+      "f) não possui, em sua cadeia produtiva, empregados executando trabalho degradante ou forçado, observando o disposto nos incisos III e IV do art. 1º e no inciso III do art. 5º da Constituição Federal;\n" +
+      "g) cumpre as exigências de reserva de cargos para pessoa com deficiência e para reabilitado da Previdência Social previstas em lei e em outras normas específicas, nos termos do art. 63, inciso IV, da Lei nº 14.133/2021;\n" +
+      "h) sua proposta econômica compreende a integralidade dos custos para atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas de trabalho e nos termos de ajustamento de conduta vigentes na data de entrega da proposta, nos termos do art. 63, § 1º, da Lei nº 14.133/2021;\n" +
+      "i) sua proposta foi elaborada de maneira independente, e seu conteúdo não foi, no todo ou em parte, informado a, discutido com ou recebido de qualquer outro participante potencial ou de fato da licitação;\n" +
+      "j) tomou conhecimento de todas as informações e condições para o cumprimento das obrigações objeto da licitação e concorda integralmente com as condições estabelecidas no edital e em seus anexos;\n" +
+      "k) quanto ao porte, nos termos da Lei Complementar nº 123/2006:\n" +
+      "{{OPCOES}}\n" +
+      "e, se enquadrada como microempreendedor individual, microempresa ou empresa de pequeno porte, que não incorre em nenhuma das vedações do § 4º do art. 3º da Lei Complementar nº 123/2006 e que, no ano-calendário de realização desta licitação, ainda não celebrou contratos com a Administração Pública cujos valores somados extrapolem a receita bruta máxima admitida para enquadramento como empresa de pequeno porte, nos termos do art. 4º, § 2º, da Lei nº 14.133/2021.",
+    opcoes: [
+      "é microempreendedor individual (MEI);",
+      "é microempresa (ME);",
+      "é empresa de pequeno porte (EPP);",
+      "não se enquadra como microempresa ou empresa de pequeno porte;",
+    ],
+    opcaoInicial: (empresa) => ({ MEI: 0, ME: 1, EPP: 2, DEMAIS: 3 } as Record<string, number>)[empresa.porte] ?? null,
+  },
   {
     id: "requisitos-habilitacao",
     titulo: "Declaração de cumprimento dos requisitos de habilitação",
@@ -375,6 +420,28 @@ export const MODELOS: Modelo[] = [
       empresa.porte === "DEMAIS" ? "O porte informado não é MEI, ME nem EPP." : null,
   },
   {
+    id: "enquadramento",
+    termos: ["enquadramento","desenquadramento","reenquadramento","porte","me","epp","mei","microempresa","pequeno porte","faturamento","receita bruta"],
+    titulo: "Declaração de enquadramento ou desenquadramento de ME/EPP",
+    categoria: "porte",
+    fundamento: "Lei Complementar 123/2006, arts. 3º e 18-A; Lei 14.133/2021, art. 4º, § 2º",
+    resumo:
+      "Informa o porte da empresa ou que ela perdeu a condição de ME/EPP, e a compromete a avisar a Administração se o enquadramento mudar. Serve também para empresas que não são ME/EPP.",
+    abertura: "padrao",
+    corpo:
+      "sob as penas da lei, para fins do tratamento diferenciado previsto na Lei Complementar nº 123/2006, que:\n" +
+      "{{OPCOES}}\n" +
+      "e, se enquadrada como microempreendedor individual, microempresa ou empresa de pequeno porte, que não incorre em nenhuma das vedações do § 4º do art. 3º da Lei Complementar nº 123/2006 e que, no ano-calendário de realização desta licitação, ainda não celebrou contratos com a Administração Pública cujos valores somados extrapolem a receita bruta máxima admitida para enquadramento como empresa de pequeno porte, nos termos do art. 4º, § 2º, da Lei nº 14.133/2021. Compromete-se, ainda, a comunicar imediatamente à Administração qualquer alteração que implique o seu desenquadramento.",
+    opcoes: [
+      "enquadra-se como microempreendedor individual (MEI), nos termos do art. 18-A, § 1º, da Lei Complementar nº 123/2006;",
+      "enquadra-se como microempresa (ME), nos termos do art. 3º, inciso I, da Lei Complementar nº 123/2006;",
+      "enquadra-se como empresa de pequeno porte (EPP), nos termos do art. 3º, inciso II, da Lei Complementar nº 123/2006;",
+      "desenquadrou-se da condição de microempresa ou empresa de pequeno porte, por ter ultrapassado o limite de receita bruta ou incorrido em alguma das vedações do § 4º do art. 3º da Lei Complementar nº 123/2006, e por isso não usufruirá do tratamento diferenciado;",
+      "não se enquadra como microempresa ou empresa de pequeno porte;",
+    ],
+    opcaoInicial: (empresa) => ({ MEI: 0, ME: 1, EPP: 2, DEMAIS: 4 } as Record<string, number>)[empresa.porte] ?? null,
+  },
+  {
     id: "regime-tributario",
     titulo: "Declaração de regime tributário",
     categoria: "porte",
@@ -412,6 +479,47 @@ export const MODELOS: Modelo[] = [
     assinante: "representante",
     corpo:
       "A empresa **{{EMPRESA_RAZAO_SOCIAL}}**, inscrita no CNPJ sob o nº {{EMPRESA_CNPJ}}, com sede em {{EMPRESA_ENDERECO}}, {{EMPRESA_CIDADE}}/{{EMPRESA_UF}}, neste ato representada por {{REPRESENTANTE_NOME}}, inscrito(a) no CPF sob o nº {{REPRESENTANTE_CPF}}, na qualidade de {{REPRESENTANTE_CARGO}}, **CREDENCIA** {{CREDENCIADO_NOME}}, portador(a) do RG nº {{CREDENCIADO_RG}} e inscrito(a) no CPF sob o nº {{CREDENCIADO_CPF}}, {{PARA_REPRESENTAR}}podendo praticar todos os atos necessários ao certame, inclusive formular propostas e lances, negociar preços, manifestar a intenção de recorrer, interpor e desistir de recursos, assinar atas e demais documentos, e praticar os demais atos pertinentes.",
+  },
+  {
+    id: "procuracao",
+    termos: ["procurador","outorga","outorgado","mandato","poderes","assinar contrato","ata de registro de preços"],
+    titulo: "Procuração para licitações",
+    categoria: "representacao",
+    fundamento: "Código Civil, arts. 653 e 654",
+    resumo:
+      "Instrumento particular que dá a uma pessoa poderes para representar a empresa em licitações e assinar atas e contratos, em mais de um certame. O procurador é a pessoa informada na etapa 2. O edital pode pedir firma reconhecida.",
+    abertura: "nenhuma",
+    assinante: "representante",
+    semReferencia: true,
+    corpo:
+      "Pelo presente instrumento particular de procuração, a empresa **{{EMPRESA_RAZAO_SOCIAL}}**, inscrita no CNPJ sob o nº {{EMPRESA_CNPJ}}, com sede em {{EMPRESA_ENDERECO}}, {{EMPRESA_CIDADE}}/{{EMPRESA_UF}}, neste ato representada por {{REPRESENTANTE_NOME}}, inscrito(a) no CPF sob o nº {{REPRESENTANTE_CPF}}, na qualidade de {{REPRESENTANTE_CARGO}}, nomeia e constitui seu(sua) bastante procurador(a) {{CREDENCIADO_NOME}}, portador(a) do RG nº {{CREDENCIADO_RG}} e inscrito(a) no CPF sob o nº {{CREDENCIADO_CPF}}, a quem confere poderes para representá-la {{CAMPO_orgao}}, em licitações, contratações diretas e procedimentos auxiliares, podendo retirar editais, apresentar documentos de habilitação e propostas, formular lances, negociar preços, prestar esclarecimentos, assinar declarações e atas, manifestar a intenção de recorrer, interpor e desistir de recursos, assinar atas de registro de preços, contratos, termos aditivos e demais instrumentos decorrentes, receber notificações e intimações e praticar todos os demais atos necessários ao fiel cumprimento deste mandato.\n" +
+      "Esta procuração é válida {{CAMPO_validade}}.",
+    campos: [
+      {
+        id: "orgao",
+        rotulo: "Limitar a um órgão (opcional)",
+        placeholder: "Ex.: Prefeitura Municipal de Manaus",
+        opcional: {
+          vazio:
+            "perante quaisquer órgãos e entidades da Administração Pública direta e indireta da União, dos Estados, do Distrito Federal e dos Municípios",
+          preenchido: (valor, artigos) => `perante ${artigos.o(valor)} ${valor}`,
+        },
+      },
+      {
+        id: "validade",
+        rotulo: "Válida até (opcional)",
+        placeholder: "Ex.: 31/12/2027",
+        opcional: {
+          vazio: "por prazo indeterminado, até sua revogação expressa",
+          preenchido: (valor) => `até ${valor}`,
+        },
+      },
+    ],
+    rotulos: {
+      CREDENCIADO_NOME: "Nome do procurador",
+      CREDENCIADO_CPF: "CPF do procurador",
+      CREDENCIADO_RG: "RG do procurador",
+    },
   },
 ];
 
