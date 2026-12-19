@@ -306,8 +306,10 @@ export function DashboardClient() {
   // flutua em relação à janela de verdade.
   const mostrandoPaginacao = Boolean(filtrosAplicados && !emErro && resultado && itensRefinados.length > 0);
 
+  // min-h-dvh: enquanto a busca carrega o conteúdo é mais baixo que a tela; sem a
+  // altura mínima o guia abaixo aparece e depois é empurrado pelos resultados (CLS).
   return (
-    <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <div className="flex min-h-dvh flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <SearchPanel
         filtros={filtrosRascunho}
         onChange={atualizarRascunho}

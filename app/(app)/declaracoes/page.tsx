@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { EsqueletoFerramenta } from "@/components/EsqueletoFerramenta";
 import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { DeclaracoesClient } from "@/components/declaracoes/DeclaracoesClient";
 
@@ -13,7 +14,7 @@ export default function DeclaracoesPage() {
   return (
     <>
       {/* O formulário lê a licitação da URL (useSearchParams) e os dados salvos no aparelho: só existe no navegador. */}
-      <Suspense fallback={null}>
+      <Suspense fallback={<EsqueletoFerramenta />}>
         <DeclaracoesClient />
       </Suspense>
       <GuiaFerramenta caminho="/declaracoes" />

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { EsqueletoFerramenta } from "@/components/EsqueletoFerramenta";
 import { GuiaFerramenta } from "@/components/GuiaFerramenta";
 import { CnpjClient } from "@/components/CnpjClient";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function CnpjPage() {
   return (
     <>
-      <Suspense fallback={null}>
+      <Suspense fallback={<EsqueletoFerramenta tipo="busca" />}>
         <CnpjClient />
       </Suspense>
       <GuiaFerramenta caminho="/cnpj" />
