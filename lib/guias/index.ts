@@ -18,6 +18,9 @@ import { artigo as dadosCnpj } from "./como-ler-os-dados-de-um-cnpj";
 import { artigo as contratos } from "./contratos-prazos-aditivos-e-reajuste";
 import { artigo as novaLei } from "./nova-lei-de-licitacoes";
 import { artigo as declaracoes } from "./declaracoes-para-licitacao";
+import { artigo as modalidades } from "./modalidades-de-licitacao";
+import { artigo as habilitacao } from "./documentos-de-habilitacao";
+import { artigo as garantia } from "./garantia-contratual";
 
 export type { Artigo } from "./tipos";
 
@@ -30,13 +33,16 @@ export const ARTIGOS: Artigo[] = [
   encontrarLicitacoes,
   primeiraLicitacao,
   novaLei,
+  modalidades,
   pregaoEletronico,
   dispensa,
+  habilitacao,
   certidoes,
   declaracoes,
   pequenasEmpresas,
   ataRegistroPreco,
   contratos,
+  garantia,
   empenhoLiquidacaoPagamento,
   checarFornecedor,
   dadosCnpj,
