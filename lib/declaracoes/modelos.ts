@@ -34,6 +34,11 @@ export interface CampoModelo {
   id: string;
   rotulo: string;
   placeholder?: string;
+  /**
+   * Campo opcional: em vez de lacuna, o token vira `vazio` quando o campo fica em branco
+   * e `preenchido(valor)` quando tem conteúdo. Não gera pendência.
+   */
+  opcional?: { vazio: string; preenchido: (valor: string) => string };
 }
 
 export interface Modelo {
@@ -166,7 +171,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "reserva-cargos",
-    termos: ["pcd","pessoa com deficiência","deficiente","cota","reabilitado"],
+    termos: ["pcd","pessoa com deficiência","deficiente","cota","reabilitado","previdência social","inss"],
     titulo: "Declaração de cumprimento da reserva de cargos para pessoa com deficiência",
     categoria: "trabalhista",
     fundamento: "Lei 14.133/2021, art. 63, IV; Lei 8.213/1991, art. 93",
@@ -180,6 +185,18 @@ export const MODELOS: Modelo[] = [
       "não está sujeita à reserva de cargos do art. 93 da Lei nº 8.213/1991, por possuir menos de 100 (cem) empregados.",
     ],
     opcaoInicial: () => 0,
+  },
+  {
+    id: "reserva-cargos-previdencia",
+    termos: ["pcd","pessoa com deficiência","deficiente","cota","reabilitado","inss"],
+    titulo: "Declaração de reserva de cargo e Previdência Social",
+    categoria: "trabalhista",
+    fundamento: "Lei 14.133/2021, art. 63, IV",
+    resumo:
+      "Versão direta, sem opções, como pedem muitos editais de prefeituras. Se a empresa tem menos de 100 empregados e o edital aceita, prefira a de cumprimento da reserva de cargos, que tem essa opção.",
+    abertura: "padrao",
+    corpo:
+      "que cumpre as exigências de reserva de cargos para pessoa com deficiência e para reabilitado da Previdência Social previstas em lei e em outras normas específicas, nos termos do art. 63, inciso IV, da Lei nº 14.133/2021.",
   },
   {
     id: "reserva-cargos-execucao",
@@ -225,6 +242,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "ciencia-edital",
+    termos: ["pleno conhecimento","conhecimento do edital","aceitação","concordância","condições do edital"],
     titulo: "Declaração de ciência e concordância com o edital",
     categoria: "proposta",
     fundamento: "Lei 14.133/2021, art. 67, VI",
@@ -233,6 +251,18 @@ export const MODELOS: Modelo[] = [
     abertura: "padrao",
     corpo:
       "que tomou conhecimento de todas as informações e das condições locais para o cumprimento das obrigações objeto da licitação e que concorda integralmente com as condições estabelecidas no edital e em seus anexos.",
+  },
+  {
+    id: "pleno-conhecimento",
+    termos: ["conhecimento do edital","aceitação","submissão","submete","condições do edital","anexos"],
+    titulo: "Declaração de pleno conhecimento do edital e seus anexos",
+    categoria: "proposta",
+    fundamento: "Modelo usual dos editais",
+    resumo:
+      "Junta numa só declaração o conhecimento do edital, o recebimento das informações para a proposta e a aceitação das condições. Comum em editais de prefeituras.",
+    abertura: "padrao",
+    corpo:
+      "que tem pleno conhecimento do edital e de seus anexos, que recebeu todos os documentos e informações necessários à correta elaboração de sua proposta e que aceita e se submete a todas as condições estabelecidas no edital e em seus anexos.",
   },
   {
     id: "vistoria",
@@ -252,6 +282,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "recebimento-edital",
+    termos: ["conhecimento do edital","documentos","informações necessárias"],
     titulo: "Declaração de recebimento do edital e seus anexos",
     categoria: "proposta",
     fundamento: "Modelo usual dos editais",
@@ -262,6 +293,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "disponibilidade-tecnica",
+    termos: ["capacidade técnica","qualificação técnica","atestado","aparelhamento","pessoal técnico","estrutura"],
     titulo: "Declaração de disponibilidade de equipe, instalações e equipamentos",
     categoria: "proposta",
     fundamento: "Lei 14.133/2021, art. 67, III",
@@ -272,6 +304,7 @@ export const MODELOS: Modelo[] = [
   },
   {
     id: "responsavel-tecnico",
+    termos: ["capacidade técnica","qualificação técnica","atestado","acervo técnico","cat","crea","cau","engenheiro"],
     titulo: "Declaração de indicação do responsável técnico",
     categoria: "proposta",
     fundamento: "Lei 14.133/2021, art. 67, III",
@@ -286,6 +319,29 @@ export const MODELOS: Modelo[] = [
       { id: "nome", rotulo: "Nome do responsável técnico" },
       { id: "registro", rotulo: "Registro profissional", placeholder: "Ex.: CREA-AM nº 12345" },
       { id: "vinculo", rotulo: "Vínculo com a empresa", placeholder: "Ex.: sócio, empregado, contrato de prestação de serviço" },
+    ],
+  },
+  {
+    id: "capacidade-tecnica",
+    termos: ["qualificação técnica","atestado","aptidão","experiência","construção civil","obras","serviços"],
+    titulo: "Declaração de capacidade técnica",
+    categoria: "proposta",
+    fundamento: "Modelo usual dos editais",
+    resumo:
+      "A própria empresa afirma ter capacidade técnica para executar o objeto. Não substitui os atestados, o acervo técnico e o registro profissional que o edital exigir (Lei 14.133/2021, art. 67).",
+    abertura: "padrao",
+    corpo:
+      "que possui capacidade técnica {{CAMPO_area}}, dispondo de pessoal, conhecimentos e experiência compatíveis, conforme as exigências legais e regulamentares e as do edital e de seus anexos.",
+    campos: [
+      {
+        id: "area",
+        rotulo: "Área ou serviço (opcional)",
+        placeholder: "Ex.: construção civil",
+        opcional: {
+          vazio: "para a execução do objeto da licitação",
+          preenchido: (valor) => `na área de ${valor}, para a execução do objeto da licitação`,
+        },
+      },
     ],
   },
   {

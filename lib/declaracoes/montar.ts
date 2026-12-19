@@ -214,7 +214,14 @@ export function montarDeclaracao(
   ajustes: AjustesDeclaracao = {},
 ): DeclaracaoMontada {
   const assinante = modelo.assinante ?? emissao.assinante;
-  const contexto = montarContexto(empresa, licitacao, assinante, ajustes.campos ?? {});
+  // Campos opcionais viram texto pronto (com ou sem o valor) em vez de lacuna.
+  const campos = { ...ajustes.campos };
+  for (const campo of modelo.campos ?? []) {
+    if (!campo.opcional) continue;
+    const valor = (campos[campo.id] ?? "").trim();
+    campos[campo.id] = valor ? campo.opcional.preenchido(valor) : campo.opcional.vazio;
+  }
+  const contexto = montarContexto(empresa, licitacao, assinante, campos);
   const quem = assinante === "credenciado" ? "do credenciado" : "do representante legal";
   const rotulos = {
     ...ROTULOS,
