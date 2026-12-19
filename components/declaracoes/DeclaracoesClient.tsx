@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Trash2,
   UserPlus,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -183,6 +184,8 @@ export function DeclaracoesClient() {
 
   const [gerando, setGerando] = useState<string | null>(null);
   const [gavetaAberta, setGavetaAberta] = useState(false);
+  // Só nesta visita: o aviso de privacidade volta ao recarregar a página.
+  const [avisoVisto, setAvisoVisto] = useState(false);
   const [erroLogo, setErroLogo] = useState<string>();
 
   // Só grava no aparelho quando a pessoa pede; desmarcar apaga.
@@ -301,13 +304,27 @@ export function DeclaracoesClient() {
 
   return (
     <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 lg:py-8 lg:pl-8 lg:pr-16">
-      <div className="flex items-start gap-3 rounded-[14px] border-2 border-linha bg-brand-cyan p-4 text-ink-950 shadow-card sm:p-5">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-        <p className="text-sm">
-          <strong>Os dados ficam no seu navegador.</strong> As declarações são montadas no seu aparelho e nada do que você
-          digita é enviado ao QBuscado. A busca do CNPJ consulta só o cadastro público da Receita.
-        </p>
-      </div>
+      {!avisoVisto && (
+        <div className="flex flex-col gap-3 rounded-[14px] border-2 border-linha bg-brand-cyan p-4 text-ink-950 shadow-card sm:flex-row sm:items-center sm:p-5">
+          <div className="flex flex-1 items-start gap-3">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+            <p className="text-sm">
+              <strong>Os dados ficam no seu navegador.</strong> As declarações são montadas no seu aparelho e nada do que
+              você digita é enviado ao QBuscado. A busca do CNPJ consulta só o cadastro público da Receita.
+            </p>
+          </div>
+          {/* Branco nos dois temas, como o botão do card de sugestões: o fundo ciano não muda no escuro. */}
+          <button
+            type="button"
+            onClick={() => setAvisoVisto(true)}
+            aria-label="Ciente, ocultar o aviso de privacidade"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 self-end rounded-xl border-2 border-linha bg-white px-3 text-sm font-semibold text-ink-950 shadow-nb transition duration-100 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-nb-press active:translate-x-[3px] active:translate-y-[3px] active:shadow-none sm:self-auto"
+          >
+            <Check className="h-4 w-4" aria-hidden />
+            Ciente
+          </button>
+        </div>
+      )}
 
       {/* Formulário | prévia no computador; uma coluna abaixo de xl. O download fica na gaveta lateral. */}
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -714,6 +731,19 @@ export function DeclaracoesClient() {
                           aria-expanded={editandoEsta}
                         >
                           {editandoEsta ? "Fechar" : "Editar"}
+                        </Button>
+                        {/* Só desmarca: os ajustes ficam guardados e voltam se a declaração for marcada de novo. */}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          leftIcon={<X className="h-4 w-4" aria-hidden />}
+                          onClick={() => {
+                            if (editandoEsta) setEditando(null);
+                            alternar(d.id);
+                          }}
+                          aria-label={`Remover da seleção: ${d.titulo}`}
+                        >
+                          Remover
                         </Button>
                       </div>
                     </div>
