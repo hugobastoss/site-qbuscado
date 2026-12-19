@@ -104,6 +104,37 @@ export const GUIAS_FERRAMENTAS: Record<string, GuiaFerramenta> = {
     ],
   },
 
+  "/modelos": {
+    titulo: "Como usar os modelos de declaração",
+    introducao: [
+      "Aqui ficam todos os modelos de declaração do QBuscado, em forma de vitrine: habilitação, trabalhistas, proposta e edital, porte da empresa e representação, incluindo a procuração e a carta de credenciamento. Cada modelo traz um resumo, a base legal e uma prévia do texto.",
+      "Você adiciona ao carrinho os modelos que o edital pede e baixa todos num único arquivo, um por página, em Word ou PDF. Eles saem em branco, com lacunas para preencher à mão. Se preferir o texto já preenchido com os dados da empresa e da licitação, leve o carrinho para o gerador de declarações.",
+    ],
+    passos: [
+      "Busque pelo nome ou assunto, ou filtre por categoria.",
+      "Clique em \"Ver modelo\" para conferir o texto e em \"Adicionar\" para colocá-lo no carrinho.",
+      "Abra o carrinho e clique em \"Baixar em branco (Word)\" ou em \"Imprimir ou PDF\".",
+      "Para receber o texto preenchido, clique em \"Preencher no gerador\": os modelos do carrinho já chegam marcados.",
+    ],
+    dicas: [
+      "Confira no edital a lista de declarações exigidas, que costuma estar na seção de habilitação ou nos anexos. Se o edital trouxer modelo próprio, use o texto dele.",
+      "Nos modelos com opções para marcar, como porte e reserva de cargos, marque com X só a opção verdadeira para a sua empresa.",
+    ],
+    perguntas: [
+      {
+        pergunta: "Qual a diferença entre os modelos e o gerador de declarações?",
+        resposta:
+          "Os modelos saem em branco, para preencher à mão. O gerador usa os mesmos textos, mas preenche com os dados da empresa (pelo CNPJ), do representante e da licitação, e permite ajustar o texto antes de baixar.",
+      },
+      {
+        pergunta: "Preciso me cadastrar para baixar?",
+        resposta:
+          "Não. Os arquivos são montados no seu navegador e baixados na hora, sem cadastro e sem custo.",
+      },
+      NAO_E_OFICIAL,
+    ],
+  },
+
   "/atas": {
     titulo: "Como encontrar atas de registro de preço",
     introducao: [

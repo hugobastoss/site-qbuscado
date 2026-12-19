@@ -6,6 +6,7 @@ import {
   Handshake,
   HeartPulse,
   Landmark,
+  LibraryBig,
   MapPin,
   Network,
   Receipt,
@@ -40,6 +41,7 @@ export const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
       { href: "/licitacoes", label: "Licitações", icone: Search },
       { href: "/atas", label: "Atas", icone: FileStack },
       { href: "/declaracoes", label: "Declarações", icone: FileSignature },
+      { href: "/modelos", label: "Modelos", icone: LibraryBig },
       // As duas telas de empenhos (Amazonas e federal) têm abas entre si.
       { href: "/empenhos-am", label: "Empenhos", icone: Receipt, ativoEm: ["/empenhos-am", "/empenhos-federal"] },
       { href: "/convenios", label: "Convênios", icone: Handshake },

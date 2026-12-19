@@ -42,6 +42,15 @@ export const AJUDA_FERRAMENTAS: Record<string, AjudaFerramenta> = {
     ],
     fonte: "Cadastro da Receita Federal (só para preencher a empresa). O texto é montado no seu navegador",
   },
+  "/modelos": {
+    busca: "Nome ou assunto da declaração, ou a categoria.",
+    retorna: [
+      `Vitrine com os ${MODELOS.length} modelos, com resumo, base legal e prévia de cada um`,
+      "Carrinho para juntar os modelos que o edital pede num único arquivo, um por página",
+      "Modelos em branco em Word (.docx) ou para imprimir e salvar em PDF",
+    ],
+    fonte: "Lei 14.133/2021, LC 123/2006, Constituição e Código Civil. O arquivo é montado no seu navegador",
+  },
   "/empenhos-am": {
     busca: "CNPJ do fornecedor.",
     retorna: [

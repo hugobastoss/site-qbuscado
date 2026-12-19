@@ -170,7 +170,11 @@ export function DeclaracoesClient() {
   const [assinante, setAssinante] = useState<Assinante>("representante");
   const [mostrarCredenciado, setMostrarCredenciado] = useState(Boolean(salvo?.empresa.credenciado.nome));
 
-  const [selecionadas, setSelecionadas] = useState<string[]>(IDS_MAIS_PEDIDAS);
+  // Vindo da vitrine de modelos (?modelos=a,b,c), chega com o carrinho marcado.
+  const [selecionadas, setSelecionadas] = useState<string[]>(() => {
+    const doCarrinho = (params.get("modelos") ?? "").split(",").filter((id) => id in MODELOS_POR_ID);
+    return doCarrinho.length > 0 ? doCarrinho : IDS_MAIS_PEDIDAS;
+  });
   const [ajustes, setAjustes] = useState<Record<string, AjustesDeclaracao>>({});
   const [editando, setEditando] = useState<string | null>(null);
   const [busca, setBusca] = useState("");
